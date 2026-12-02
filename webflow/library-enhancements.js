@@ -643,7 +643,7 @@
   var scopeEl = document.getElementById("sm-library-scope");
   if (!scopeEl) return;
 
-  var PRO_PLAN_ID = "pln_skymotion-pro-beta-r8ai0gbb";
+  var PRO_PLAN_IDS = ["pln_skymotion-pro-beta-r8ai0gbb", "pln_skymotion-pro-pv6f0mwc"];   // beta + paid Pro
   var CDN_INDEX  = (window.SM_LIBRARY_DATA_URL || "https://skymotion-cdn.b-cdn.net/videos_index_v16.json");
   var FREE_MOVES = 7, FREE_PLANS = 2;
 
@@ -651,8 +651,9 @@
   var IS_AUTHED = false;    // logged in (Memberstack member exists) — distinct from Pro
   var FREE_SET = null;      // id -> 1 (null until data loaded)
   var SIGNUP_URL = window.SM_PRO_SIGNUP_URL || "https://skymotion.cloud/sign-up";
-  // NOTE: real Pro checkout (Memberstack price id / Stripe) is intentionally deferred.
-  // Until billing is configured, "Get Pro" is a placeholder (see the click handler below).
+  // Monthly Pro price in Memberstack (same id in test and live mode). Checkout runs from the
+  // pricing popup, which stays unreachable until SM_PRO_UPGRADE_UI is true.
+  var PRO_PRICE_ID = "prc_pro-monthly-eke600xy";
 
   // The library is members-only: anonymous visitors are redirected to the login
   // page (configurable via window.SM_LOGIN_URL). location.replace() so the back
@@ -679,8 +680,8 @@
     if (!modal) return;
     var note = modal.querySelector(".sm-pmodal__note");
     // the "need a free account" line only applies to anonymous users;
-    // don't clobber the "checkout coming soon" placeholder once it's shown
-    if (note && !note.hasAttribute("data-sm-soon")) note.style.display = IS_AUTHED ? "none" : "";
+    // don't clobber a checkout status message once it's shown
+    if (note && !note.hasAttribute("data-sm-msg")) note.style.display = IS_AUTHED ? "none" : "";
   }
   function setTierClass(){
     scopeEl.classList.toggle("sm-pro", IS_PRO);
@@ -798,7 +799,7 @@
         '<div class="sm-saved-msg__ghost" aria-hidden="true"><i></i><i></i><i></i></div>' +
         '<div class="sm-saved-msg__in">' +
           '<h3>Save your moves with Pro</h3>' +
-          '<p>Bookmark moves and plans, and build your own shoots on location.</p>' +
+          '<p>Bookmark moves and plans so they are ready on location.</p>' +
           '<button type="button" class="sm-saved-msg__btn">Unlock Pro →</button>' +
         '</div>';
       host.appendChild(el);
@@ -827,7 +828,7 @@
         '<div class="sm-saved-msg__ghost" aria-hidden="true"><i></i><i></i><i></i></div>' +
         '<div class="sm-saved-msg__in">' +
           '<h3>Save your moves with Pro</h3>' +
-          '<p>Bookmark moves and plans, and build your own shoots on location.</p>' +
+          '<p>Bookmark moves and plans so they are ready on location.</p>' +
           '<button type="button" class="sm-saved-msg__btn">Unlock Pro →</button>' +
         '</div>';
       movesScreen.appendChild(el);
@@ -855,7 +856,7 @@
     IS_PRO = Array.isArray(conns) && conns.some(function(pc){
       if (!pc) return false;
       var id = pc.planId || (pc.plan && pc.plan.id);
-      if (id !== PRO_PLAN_ID) return false;
+      if (PRO_PLAN_IDS.indexOf(id) === -1) return false;
       if (pc.active === false) return false;
       if (pc.status && /cancel|expired|inactive|past_due/i.test(String(pc.status))) return false;
       return true;
@@ -880,23 +881,39 @@
     else { IS_AUTHED = false; gateAnon(); }   // no Memberstack at all → anonymous → login
   })(40);
 
-  // "Get Pro" — placeholder until Memberstack billing is configured.
+  // "Get Pro": Stripe Checkout through Memberstack.
   //  • anonymous      → follow the <a href="/sign-up"> link (create a free account first)
-  //  • logged-in Free → keep the pricing modal open as upgrade intent only; no real checkout yet
+  //  • logged-in Free → checkout for the monthly Pro price; Stripe returns to this page
   (function(){
     var modal = document.getElementById("sm-pro-modal");
     if (!modal) return;
+    var busy = false;   // Memberstack allows one checkout request per 5 seconds
+    function say(text){
+      var note = modal.querySelector(".sm-pmodal__note");
+      if (!note) return;
+      note.setAttribute("data-sm-msg", "1");
+      note.style.display = "";
+      note.textContent = text;
+    }
     modal.addEventListener("click", function(e){
       var cta = e.target.closest && e.target.closest(".sm-pbtn--solid");
       if (!cta) return;
       if (!IS_AUTHED) return;                  // anonymous → let the sign-up link proceed
-      e.preventDefault();                      // logged-in Free → no checkout yet (billing deferred)
-      var note = modal.querySelector(".sm-pmodal__note");
-      if (note){
-        note.setAttribute("data-sm-soon", "1");
-        note.style.display = "";
-        note.textContent = "Pro checkout is coming soon — you’ll be able to upgrade right here.";
-      }
+      e.preventDefault();
+      if (IS_PRO){ say("You already have Pro."); return; }   // never charge twice
+      if (busy) return;
+      var ms = window.$memberstackDom;
+      if (!ms || !ms.purchasePlansWithCheckout){ say("Checkout is unavailable right now. Reload the page and try again."); return; }
+      busy = true;
+      say("Opening secure checkout…");
+      var here = window.location.origin + window.location.pathname;
+      function release(){ setTimeout(function(){ busy = false; }, 5000); }
+      Promise.resolve().then(function(){
+        return ms.purchasePlansWithCheckout({ priceId: window.SM_PRO_PRICE_ID || PRO_PRICE_ID, successUrl: here, cancelUrl: here });
+      }).then(release, function(){
+        say("Couldn’t open checkout. Please try again in a few seconds.");
+        release();
+      });
     });
   })();
 

@@ -260,18 +260,18 @@
   })();
 
   // AUTH STATE — drive the header from real Memberstack state (guest | member | pro).
-  // Reuses the exact Pro-detection logic from the Pro Library (PRO_PLAN_ID +
+  // Reuses the exact Pro-detection logic from the Pro Library (PRO_PLAN_IDS +
   // planConnections check); no custom/fake auth. Memberstack is loaded site-wide,
   // so we poll until its DOM SDK is ready, same as the Library does.
   (function(){
-    var PRO_PLAN_ID = 'pln_skymotion-pro-beta-r8ai0gbb';
+    var PRO_PLAN_IDS = ['pln_skymotion-pro-beta-r8ai0gbb', 'pln_skymotion-pro-pv6f0mwc'];   // beta + paid Pro
     function setState(s){ if (typeof window.setAuth === 'function') window.setAuth(s); }
     function isPro(member){
       var conns = member && member.planConnections;
       return Array.isArray(conns) && conns.some(function(pc){
         if (!pc) return false;
         var id = pc.planId || (pc.plan && pc.plan.id);
-        if (id !== PRO_PLAN_ID) return false;
+        if (PRO_PLAN_IDS.indexOf(id) === -1) return false;
         if (pc.active === false) return false;
         if (pc.status && /cancel|expired|inactive|past_due/i.test(String(pc.status))) return false;
         return true;

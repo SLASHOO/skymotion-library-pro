@@ -10,7 +10,7 @@
 
     // Pro upgrade. Logged-in Free users buy Pro via Memberstack in-app checkout.
     // Set this to the Pro plan's PRICE id (starts with "prc_") from Memberstack.
-    // While empty, logged-in Free users fall back to the sign-up URL.
+    // While empty, the monthly price built into enhancements.js is used.
     window.SM_PRO_PRICE_ID = "";
     window.SM_PRO_SIGNUP_URL = "https://skymotion.cloud/sign-up";
 
