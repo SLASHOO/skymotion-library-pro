@@ -3,7 +3,7 @@
  * Byte-exact. Loaded LAST by home-loader.js, after the template is injected.
  * Do not hand-edit; regenerate from landing.html.
  * ============================================================================ */
-  // STANDALONE PAGES: ?page=pricing / ?page=refunds shows that page instead of the landing, so each has
+  // STANDALONE PAGES: ?page=pricing / refunds / terms / privacy shows that page instead of the landing, so each has
   // its own address (the domain is served by Webflow; the content comes from this repo).
   (function(){
     var m = /[?&]page=([a-z]+)/.exec(location.search);
