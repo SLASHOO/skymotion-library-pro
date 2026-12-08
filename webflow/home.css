@@ -492,20 +492,3 @@ html.sm-home-page body.sm-home-page{
 .r.in{ opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce){ .r{ opacity:1; transform:none; transition:none; } .scheme__line, .scheme.drawing .scheme__line{ clip-path:none; opacity:1; animation:none; }
   .scheme.drawing .step__art, .scheme.drawing .step:nth-of-type(3) .step__art, .scheme.drawing .step:not(:last-child)::after{ animation:none !important; opacity:1; } *{ scroll-behavior:auto; } }
-
-/* standalone pages (?page=pricing / ?page=refunds): the landing is not rendered at all */
-.spage[hidden]{ display:none; }
-html.has-spage body > *:not(.spage){ display:none !important; }
-.spage{ min-height:100vh; padding:40px 20px 72px; background:var(--bg); color:var(--muted); font-size:16px; }
-.spage__in{ max-width:660px; margin:0 auto; }
-.spage a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
-.spage a.spage__home{ display:inline-block; margin-bottom:36px; color:var(--muted); font-size:14px; text-decoration:none; }
-.spage h1{ margin:0 0 12px; color:var(--ink); font-size:clamp(28px,6vw,40px); line-height:1.15; letter-spacing:-.02em; font-weight:600; }
-.spage h2{ margin:34px 0 8px; color:var(--ink); font-size:19px; line-height:1.3; font-weight:600; }
-.spage p{ margin:0 0 12px; }
-.spage__in > ul{ margin:0 0 12px; padding-left:20px; }
-.spage__in > ul li{ margin:0 0 8px; }
-.spage__plans{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:14px; margin:28px 0 24px; }
-.spage__plans .pplan ul{ margin-bottom:0; }
-.spage .spage__note{ margin:0 0 24px; color:var(--faint); font-size:14px; }
-.spage__links{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:36px; font-size:14px; }

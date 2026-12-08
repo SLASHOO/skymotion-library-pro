@@ -64,11 +64,12 @@
           return y && /^\d{4}$/.test((y.textContent||"").trim()); } },
       { label:"home.js wired setAuth() global",
         test:function(){ return typeof window.setAuth === "function"; } },
-      { label:"Pricing modal stays closed on [data-open-pro] (upgrade UI parked)",
+      { label:"[data-open-pro] goes to the pricing page, popup stays closed (upgrade UI parked)",
         test:function(){ var b=document.querySelector("[data-open-pro]");
           var m=document.getElementById("proModal");
-          if(!b||!m) return false; b.click();
-          return !m.classList.contains("open"); } },
+          if(!b||!m) return false; var went=false; window.SM_SHOW_PRICING=function(){ went=true; };
+          b.click(); delete window.SM_SHOW_PRICING;
+          return went && !m.classList.contains("open"); } },
       { label:"Pricing modal opens on [data-open-pro] when SM_PRO_UPGRADE_UI=true",
         test:function(){ var b=document.querySelector("[data-open-pro]");
           var m=document.getElementById("proModal");

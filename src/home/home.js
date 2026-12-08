@@ -3,16 +3,11 @@
  * Byte-exact. Loaded LAST by home-loader.js, after the template is injected.
  * Do not hand-edit; regenerate from landing.html.
  * ============================================================================ */
-  // STANDALONE PAGES: ?page=pricing / refunds / terms / privacy shows that page instead of the landing, so each has
-  // its own address (the domain is served by Webflow; the content comes from this repo).
+  // Pricing and the legal texts are Webflow pages; the earlier ?page= addresses forward to them.
   (function(){
     var m = /[?&]page=([a-z]+)/.exec(location.search);
-    var page = m && document.querySelector('[data-spage="' + m[1] + '"]');
-    if (!page) return;
-    document.body.appendChild(page);
-    page.hidden = false;
-    document.documentElement.classList.add('has-spage');
-    document.title = page.getAttribute('data-title');
+    var moved = { pricing:'/pricing', terms:'/terms-of-use', privacy:'/privacy-policy', refunds:'/refund-policy' };
+    if (m && moved.hasOwnProperty(m[1])) location.replace(moved[m[1]]);
   })();
 
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -253,7 +248,8 @@
       // Upgrade UI is parked for now (no pricing/plan counts shown to partners yet).
       // Set window.SM_PRO_UPGRADE_UI = true to bring the popup back.
       try { if (typeof window.clarity === 'function') window.clarity('event', 'get_pro_clicked'); } catch(_) {}
-      if (window.SM_PRO_UPGRADE_UI !== true) return;
+      // While the popup is off, the buttons open the pricing page, so none of them is dead.
+      if (window.SM_PRO_UPGRADE_UI !== true) { (window.SM_SHOW_PRICING || function(){ location.href = '/pricing'; })(); return; }
       // must register before buying — guests go to sign-up, members to checkout
       // ('loading' resolves to the guest path until Memberstack confirms a member)
       var auth = nav ? nav.getAttribute('data-auth') : 'guest';
