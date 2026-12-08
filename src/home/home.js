@@ -3,6 +3,18 @@
  * Byte-exact. Loaded LAST by home-loader.js, after the template is injected.
  * Do not hand-edit; regenerate from landing.html.
  * ============================================================================ */
+  // STANDALONE PAGES: ?page=pricing / ?page=refunds shows that page instead of the landing, so each has
+  // its own address (the domain is served by Webflow; the content comes from this repo).
+  (function(){
+    var m = /[?&]page=([a-z]+)/.exec(location.search);
+    var page = m && document.querySelector('[data-spage="' + m[1] + '"]');
+    if (!page) return;
+    document.body.appendChild(page);
+    page.hidden = false;
+    document.documentElement.classList.add('has-spage');
+    document.title = page.getAttribute('data-title');
+  })();
+
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   var nav = document.getElementById('nav');
