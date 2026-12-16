@@ -1787,7 +1787,21 @@
 
 
 
+  // With packs hidden: no Packs tab, four equal tabs, and no "packs" in the header line.
+  function hideProPacksUi() {
+    if (PRO_PACKS_VISIBLE) return;
+    scope.querySelectorAll(".sm-pro-mobile-tabs button").forEach((btn) => {
+      const key = String(btn.dataset.proTab || btn.textContent || "").trim().toLowerCase();
+      if (key !== "packs") return;
+      btn.style.setProperty("display", "none", "important");
+      btn.parentElement.classList.add("sm-no-packs");
+    });
+    const lead = scope.querySelector(".sm-pro-title-wrap p");
+    if (lead) lead.textContent = "Moves and plans for your shoot.";
+  }
+
   function setupProTabs() {
+    hideProPacksUi();
     const tabs = scope.querySelectorAll(".sm-pro-mobile-tabs button");
     if (!tabs.length) return;
 
@@ -2016,7 +2030,8 @@
 
   function setProTab(tab) {
     const allowed = ["all", "moves", "plans", "packs", "saved"];
-    const next = allowed.includes(tab) ? tab : "all";
+    let next = allowed.includes(tab) ? tab : "all";
+    if (next === "packs" && !PRO_PACKS_VISIBLE) next = "all";
     const changed = activeProTab !== next || !!activeProPackId;
     activeProTab = next;
     activeProPackId = null;
@@ -2363,6 +2378,20 @@
   // pulling it — flip back to false once it's ready to open normally.
   const PRO_PACK_COMING_SOON = false;
 
+  // Temporary: creator packs are hidden while a payment provider reviews the site.
+  // ?packs=1 shows them again in this browser tab, ?packs=0 hides them.
+  // To bring packs back for everyone, set this to true.
+  const PRO_PACKS_VISIBLE = (() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("packs");
+      if (q === "1") sessionStorage.setItem("sm_packs", "1");
+      if (q === "0") sessionStorage.removeItem("sm_packs");
+      return sessionStorage.getItem("sm_packs") === "1";
+    } catch (_) {
+      return false;
+    }
+  })();
+
   // Real lessons of a pack (from the catalog, kind:"pack"). Null when the catalog has none yet,
   // so the placeholder lessons below keep the pack screen from being empty.
   function getCatalogPackLessons(packId) {
@@ -2382,6 +2411,8 @@
   }
 
   function getProPackItems() {
+    if (!PRO_PACKS_VISIBLE) return [];
+
     const plans = filtered.filter(isPlan);
     const moves = filtered.filter((item) => !isPlan(item));
 
@@ -3471,7 +3502,7 @@
       renderProEmpty(
         wrap,
         totalAny ? "No saved items found" : "No saved items yet",
-        totalAny ? "No saved item title matches this search." : "Save useful moves or packs and they will appear here."
+        totalAny ? "No saved item title matches this search." : PRO_PACKS_VISIBLE ? "Save useful moves or packs and they will appear here." : "Save useful moves and they will appear here."
       );
       safeText(matchCount, "0");
       return;

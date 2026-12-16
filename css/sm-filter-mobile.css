@@ -162,6 +162,10 @@
     border-bottom: 1px solid rgba(255,255,255,.08);
   }
 
+  #sm-library-scope .sm-pro-mobile-tabs.sm-no-packs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
   #sm-library-scope .sm-pro-mobile-tabs button {
     appearance: none;
     border: 0;
