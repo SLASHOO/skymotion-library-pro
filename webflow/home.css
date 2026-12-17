@@ -229,6 +229,9 @@ html.sm-home-page body.sm-home-page{
 .foot__links a{ color:var(--muted); font-size:14px; transition:color .2s ease; }
 .foot__links a:hover{ color:var(--ink); }
 .foot small{ color:var(--faint); font-size:13px; font-family:var(--mono); letter-spacing:.06em; }
+.foot__mail{ display:block; margin-top:10px; overflow-wrap:anywhere; }
+.foot__mail a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; transition:color .2s ease; }
+.foot__mail a:hover{ color:var(--ink); }
 @media (max-width:600px){
   .foot{ padding:42px 0 32px; }
   .foot__top{ flex-direction:column; align-items:flex-start; gap:22px; }
