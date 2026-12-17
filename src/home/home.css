@@ -229,9 +229,6 @@ html.sm-home-page body.sm-home-page{
 .foot__links a{ color:var(--muted); font-size:14px; transition:color .2s ease; }
 .foot__links a:hover{ color:var(--ink); }
 .foot small{ color:var(--faint); font-size:13px; font-family:var(--mono); letter-spacing:.06em; }
-.foot__mail{ display:block; margin-top:10px; overflow-wrap:anywhere; }
-.foot__mail a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; transition:color .2s ease; }
-.foot__mail a:hover{ color:var(--ink); }
 @media (max-width:600px){
   .foot{ padding:42px 0 32px; }
   .foot__top{ flex-direction:column; align-items:flex-start; gap:22px; }
@@ -479,6 +476,7 @@ html.sm-home-page body.sm-home-page{
 .cmodal__x:hover{ color:var(--ink); border-color:rgba(255,255,255,.3); }
 .cmodal__box h3{ margin:10px 0 0; font-size:22px; font-weight:600; letter-spacing:-.02em; }
 .cmodal__sub{ margin:8px 0 0; color:var(--muted); font-size:14px; line-height:1.5; }
+.cmodal__sub a{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 .cform{ margin-top:18px; display:grid; gap:10px; }
 .cform__in{ width:100%; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line); color:var(--ink); font:inherit; font-size:14px; }
 .cform__in::placeholder{ color:var(--faint); }
