@@ -728,13 +728,12 @@ const root = document.getElementById("sm-plan-v3-root");
     let fxHtml = fxParts.length
       ? `<div class="spv3Montage__fx">${fxParts.map(escapeHtml).join(" · ")}</div>`
       : "";
-    // Shots with pro notes: a short "Why" line; tapping a shot in the timeline opens its card.
+    // Shots with pro notes: just the timecode and "Tap for details" (it opens the card, as does tapping a shot).
     if (activeShot.why) {
       fxHtml = `
         <div class="spv3Montage__fx spv3Montage__fx--info">
           ${timecode ? `<span class="spv3InfoLine__tc">${escapeHtml(timecode)}</span>` : ""}
-          <span class="spv3InfoLine__why"><b>Why:</b> ${escapeHtml(activeShot.why)}</span>
-          <span class="spv3InfoLine__hint">Tap a shot for details</span>
+          <button class="spv3InfoLine__hint has-notes" type="button" data-spv3-shot="${activeStepIndex + 1}">Tap for details</button>
         </div>
       `;
     }
@@ -862,7 +861,6 @@ const root = document.getElementById("sm-plan-v3-root");
           <div class="spv3Info__in">
             <div class="spv3Info__head">
               <div class="spv3Info__meta">${escapeHtml(meta)}</div>
-              <button class="spv3Info__close" type="button" data-spv3-info-close aria-label="Close shot details">✕</button>
             </div>
             <div class="spv3Info__grid">
               ${block("Why here", shot.why)}
@@ -1106,11 +1104,16 @@ const root = document.getElementById("sm-plan-v3-root");
     let swipeTriggered = false;
 
     const onBackdropClick = () => closeModal();
-    const onCloseClick = () => closeModal();
+    // The main ✕ (and Escape) first closes an open shot card, and only then the plan.
+    const closeCardOrPlan = () => {
+      if (modal.classList.contains("is-info-open")) setInfoOpen(false);
+      else closeModal();
+    };
+    const onCloseClick = () => closeCardOrPlan();
 
     const onKeyDown = (e) => {
       if (modal.getAttribute("aria-hidden") !== "false") return;
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") closeCardOrPlan();
       else if (e.key === "ArrowRight") goNext();
       else if (e.key === "ArrowLeft") goPrev();
     };
@@ -1184,8 +1187,8 @@ const root = document.getElementById("sm-plan-v3-root");
   }
 
   // Low landscape phones: the segment bar (one segment per shot) jumps to that shot. The bar is hidden by CSS elsewhere.
-  // Shot card: tap a shot in the timeline to open its card (tap the current shot again to close);
-  // the ✕ on the card closes it. It stays open while you move between shots.
+  // Shot card: tap a shot in the timeline (or "Tap for details") to open its card; tap again to close.
+  // The main ✕ closes the card first, then the plan. It stays open while you move between shots.
   function setInfoOpen(open) {
     modal.classList.toggle("is-info-open", open);
     modal.querySelectorAll(".spv3Info").forEach((el) => el.setAttribute("aria-hidden", open ? "false" : "true"));
