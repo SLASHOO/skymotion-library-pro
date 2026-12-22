@@ -1699,7 +1699,7 @@
     "kind": "plan",
     "id": "plan-re-overview",
     "title": "Overview",
-    "description": "8 shots. Shows the whole estate and its size: from a wide approach to a fly-over of the property and a final pull-back to the neighbourhood. Drone only. The idea: alternate wide and close shots, so the viewer keeps getting both the details and the size of the place.",
+    "description": "8 shots, ~31 s. Sells the property itself: its size, the land and where it sits. Drone only. Wide and close shots alternate, so the viewer always gets both the scale and the details.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "bd43abc0-addc-46ac-8ab1-ce00b7db358c",
@@ -1736,95 +1736,107 @@
         {
           "n": 1,
           "type": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
-          "tip": "Start high and wide, then push in slowly toward the estate.",
+          "tip": "High, about 60–80 m, camera tilted about 40–45° down, house in the centre.",
           "transition": "Hard cut",
           "dur_s": 3.3,
           "fx": [
-            "Slight slow-mo",
-            "Why: open wide, so the viewer sees the whole estate and where it sits before any detail",
-            "How: high altitude, camera about 30° down, slow and even forward speed."
-          ]
+            "Normal speed"
+          ],
+          "why": "Open wide. Before any detail, the viewer has to understand the whole estate and where it sits.",
+          "how": "High, about 60–80 m, camera tilted about 40–45° down, house in the centre. Right stick gently forward at a slow, even speed (1–2 m/s). Record 10–15 s so you have a clean stretch to pick from.",
+          "edit_note": "Normal speed. Hard cut."
         },
         {
           "n": 2,
           "type": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
-          "tip": "Start close on the facade and pull straight back to reveal the pool in front.",
+          "tip": "Start 5–10 m from the facade at upper-floor height, camera almost level.",
           "transition": "Hard cut",
           "dur_s": 4.8,
           "fx": [
-            "Normal speed",
-            "Why: after the wide opener, jump close; the pull-back turns one detail into the whole front of the house",
-            "How: start at entrance height, level camera, pull straight back without climbing."
-          ]
+            "Normal speed"
+          ],
+          "why": "Jump from the widest shot to the closest one. Starting on a detail and pulling back turns it into the whole front of the house, a small reveal.",
+          "how": "Start 5–10 m from the facade at upper-floor height, camera almost level. Right stick straight back, slow and constant. Don't climb; the reveal comes from distance, not height.",
+          "edit_note": "Normal speed. Hard cut."
         },
         {
           "n": 3,
           "type": "aa2dd048-de17-430d-ad5e-81924f3d723e",
-          "tip": "Slide sideways along the balcony and keep the near wall in frame for depth.",
+          "tip": "Fly close along a balcony or terrace at upper-floor height, camera level.",
           "transition": "Hard cut",
           "dur_s": 3.3,
           "fx": [
-            "Why: a close, slow detail shot gives the eye a rest before the fast fly-over",
-            "How: fly close to the facade, keep something in the foreground so the parallax shows depth."
-          ]
+            "Normal speed"
+          ],
+          "why": "A close, calm detail gives the eye a rest before the fastest shot of the clip.",
+          "how": "Fly close along a balcony or terrace at upper-floor height, camera level. Right stick left or right, slowly. Keep a wall or railing in the foreground: the closer object moving faster is what shows depth.",
+          "edit_note": "Normal speed. Hard cut."
         },
         {
           "n": 4,
           "type": "a32d6449-f7f1-43d1-bb97-f9d636beb2e3",
-          "tip": "Tilt the camera down about 45° before you start, then push forward and add a smooth right yaw. The drone flies over the house in a wide arc.",
+          "tip": "Tilt the camera about 45° down before the pass and leave the gimbal wheel alone.",
           "transition": "Hard cut",
           "dur_s": 6.5,
           "fx": [
-            "Speed ramp in the middle (fast, with motion blur), then slow down to show the house",
-            "Why: the energy peak of the clip; the speed change wakes the viewer up halfway through",
-            "How: set the tilt before take-off of the pass, keep the height steady, shoot the move slowly; the speed is added in the edit."
-          ]
+            "Speed ramp in the middle",
+            "Slow at the end"
+          ],
+          "why": "The energy peak in the middle of the clip. The sudden speed wakes the viewer up just before attention drops.",
+          "how": "Tilt the camera about 45° down before the pass and leave the gimbal wheel alone. Right stick forward, left stick gently right: the drone flies over the house in a wide arc at a steady height, about 20–30 m. Fly it smoothly in Normal mode; the speed is added in the edit.",
+          "edit_note": "Speed ramp: fast in the middle with motion blur, slow at the end so the house lands on screen. Shoot 60 fps so the slow part stays smooth."
         },
         {
           "n": 5,
           "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
-          "tip": "Orbit the whole property from a high side angle at a steady speed.",
+          "tip": "High side angle, about 50–70 m, camera about 30–35° down.",
           "transition": "Hard cut",
           "dur_s": 3.0,
           "fx": [
-            "Why: after the fast shot, a calm wide orbit shows the full layout of house, pool and garden",
-            "How: high side angle, keep the house in the centre, constant radius."
-          ]
+            "Slight slow-down (~1.1×)"
+          ],
+          "why": "After the fast shot, a calm wide orbit shows the layout: house, pool, garden and how they fit together.",
+          "how": "High side angle, about 50–70 m, camera about 30–35° down. Right stick sideways and left stick the opposite way at the same time, so the house stays in the centre. Keep the radius and speed constant.",
+          "edit_note": "Very slight slow-down (about 1.1×). Hard cut."
         },
         {
           "n": 6,
           "type": "a3c2c7dc-943f-467a-a161-7312e8cda3e6",
-          "tip": "Camera straight down over the roof, rise steadily to show the full plot.",
+          "tip": "Hover over the middle of the roof, camera straight down (90°).",
           "transition": "Hard cut",
           "dur_s": 3.8,
           "fx": [
-            "Why: the graphic top-down view shows the shape and size of the plot, which no other angle can",
-            "How: hover over the middle of the roof, camera at 90°, rise straight up at a steady speed."
-          ]
+            "Slow-down ~1.3×"
+          ],
+          "why": "The top-down view shows the shape and size of the plot in one picture, which no other angle can.",
+          "how": "Hover over the middle of the roof, camera straight down (90°). Left stick up, rise straight at a steady speed. Line up the plot edges with the frame for a clean, graphic look.",
+          "edit_note": "Slow-down about 1.3× (shoot 60 fps). Hard cut."
         },
         {
           "n": 7,
           "type": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
-          "tip": "Rise over the entrance and the driveway.",
+          "tip": "Start low in front of the entrance, camera about 30° down.",
           "transition": "Hard cut",
           "dur_s": 2.6,
           "fx": [
-            "Fast whip with motion blur at the end, used as the transition",
-            "Why: the whip carries the energy straight into the final pull-back",
-            "How: rise in front of the entrance; add the whip in the edit, or with a quick yaw at the very end of the shot."
-          ]
+            "Whip with motion blur at the end"
+          ],
+          "why": "The quick rise over the entrance builds energy, and the whip carries it straight into the final shot.",
+          "how": "Start low in front of the entrance, camera about 30° down. Left stick up, rising quickly. At the very end, a short sharp turn of the left stick gives a natural whip.",
+          "edit_note": "Normal speed. A whip with motion blur in the last half-second is the transition."
         },
         {
           "n": 8,
           "type": "3717c15d-1a24-4682-b07f-c48df9b60c8c",
-          "tip": "Pull back and up with a slight yaw to show the estate inside its neighbourhood.",
+          "tip": "From the house, pull back and climb at the same time, camera about 15–20° down, with a slight turn.",
           "transition": "Whip (blur)",
           "dur_s": 3.4,
           "fx": [
-            "Fade out with the music",
-            "Why: end on context, where the house is and what surrounds it; it is the last thing a buyer remembers",
-            "How: pull back and climb at the same time, add a slight yaw, keep the house in frame until the end."
-          ]
+            "Fade out with the music"
+          ],
+          "why": "End on context: where the house is and what surrounds it. It is the last picture a buyer remembers.",
+          "how": "From the house, pull back and climb at the same time, camera about 15–20° down, with a slight turn. Keep the house in the lower third of the frame until the end.",
+          "edit_note": "Normal speed. Fade out with the music (1 s)."
         }
       ],
       "end_transition": "Fade out"
@@ -1888,13 +1900,20 @@
       }
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-re-overview.jpg",
-    "pack": "real_estate_creator_pack"
+    "pack": "real_estate_creator_pack",
+    "before_fly": [
+      "Get the owner's written OK and check the airspace (geo zones, local rules). Do not fly over neighbours' yards or people.",
+      "Plan around the sun: mid-morning or late afternoon gives soft shadows and readable shapes. For the top-down shot, the higher sun at midday is fine.",
+      "Camera: 4K at 25 or 30 fps, 60 fps for the shots you will slow down (5 and 6). Shutter twice the frame rate (1/50 or 1/60; 1/120 at 60 fps), so use ND filters in daylight. Shoot D-Log M / 10-bit if you grade.",
+      "Fly in Cine mode for the slow shots. Use Normal mode only for shot 4."
+    ],
+    "edit_recipe": "Cut on the beat of the music. Keep the motion going the same way across a cut, so one shot hands over to the next. One speed ramp (shot 4) and one whip (7 into 8); the rest are clean hard cuts. Fade in from black at the start (0.3 s) and out with the music at the end (1 s)."
   },
   {
     "kind": "plan",
     "id": "plan-re-lifestyle",
     "title": "Lifestyle",
-    "description": "8 shots. Shows how it feels to live there: a day walk-through of the house and yard, then a hard cut to night with the lit pool, fire pit and facade. Drone shots plus marked slots for interior and ground-camera shots. The idea: the day shows the house, the night shows the life in it.",
+    "description": "8 shots, ~22 s. Sells how it feels to live there: a calm day walk-through of the house and yard, then a hard cut to night with the lit pool, fire pit and facade. Drone shots plus marked slots for interior and ground-camera shots. Works best for premium villas and rentals.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "53bf456a-07ab-413a-8bd8-4de6a77d31da",
@@ -1930,100 +1949,109 @@
         {
           "n": 1,
           "type": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
-          "tip": "Low, slow approach to the street facade and the gate.",
+          "tip": "Low, about 5–10 m, camera slightly down (10–15°).",
           "transition": "Hard cut",
           "dur_s": 3.2,
           "fx": [
-            "Slow-mo",
-            "Why: start the way a guest arrives, from the street to the gate",
-            "How: low altitude, level camera, very slow forward speed."
-          ]
+            "Slow motion ~1.6×"
+          ],
+          "why": "Start the way a guest arrives: from the street to the gate.",
+          "how": "Low, about 5–10 m, camera slightly down (10–15°). Right stick forward very slowly.",
+          "edit_note": "Slow motion, about 1.6×. Fade in from black."
         },
         {
           "n": 2,
           "type": "aa2dd048-de17-430d-ad5e-81924f3d723e",
-          "tip": "Slide past the tower with a palm or roof edge in the foreground.",
+          "tip": "At roof height, about 8–12 m, camera level.",
           "transition": "Hard cut",
           "dur_s": 2.1,
           "fx": [
-            "Slow-mo",
-            "Why: a short detail shot of the architecture keeps the slow, calm mood",
-            "How: fly close past the tower, keep a palm or roof edge in the foreground."
-          ]
+            "Slow motion ~2×"
+          ],
+          "why": "A short architectural detail that keeps the calm mood.",
+          "how": "At roof height, about 8–12 m, camera level. Slide sideways past the tower with a palm or roof edge close in the foreground.",
+          "edit_note": "Slow motion, about 2×. Hard cut."
         },
         {
           "n": 3,
           "type": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
-          "tip": "Ease back slowly from the backyard pool and terrace.",
+          "tip": "About 12–15 m over the terrace, camera about 30° down.",
           "transition": "Hard cut",
           "dur_s": 2.5,
           "fx": [
-            "Slow-mo",
-            "Why: shows where people live outside: the pool, the terrace, the garden",
-            "How: start close over the terrace and pull back slowly.",
-            "Slot: an interior or ground-camera shot fits here."
-          ]
+            "Slow motion ~2.5×"
+          ],
+          "why": "Shows where people live outside: pool, terrace, garden. An interior or ground-camera shot fits right after this one.",
+          "how": "About 12–15 m over the terrace, camera about 30° down. Pull back slowly.",
+          "edit_note": "Slow motion, about 2.5×. Hard cut."
         },
         {
           "n": 4,
           "type": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
-          "tip": "Camera straight down over the pool, slow yaw, sinking slightly.",
+          "tip": "About 25–30 m over the pool, camera straight down (90°).",
           "transition": "Hard cut",
           "dur_s": 2.8,
           "fx": [
-            "Slow-mo",
-            "Hard cut to night on a strong beat or line of the music",
-            "Why: the last day shot is graphic and calm, so the cut to night feels like a twist",
-            "How: hover over the pool, camera at 90°, slow yaw, descend a little."
-          ]
+            "Slight slow-down ~1.2×",
+            "Cut to night on the music"
+          ],
+          "why": "The last day shot is graphic and calm, so the cut to night lands as a twist.",
+          "how": "About 25–30 m over the pool, camera straight down (90°). Slow turn with the left stick, sinking slightly.",
+          "edit_note": "Slight slow-down, about 1.2×. Hard cut to night on the strongest beat or line of the music."
         },
         {
           "n": 5,
           "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
-          "tip": "Night: a slow, wide orbit of the lit house and pool.",
+          "tip": "About 30 m, camera about 35° down.",
           "transition": "Hard cut to night",
           "dur_s": 2.0,
           "fx": [
-            "Lift the shadows a little; keep the lights from clipping",
-            "Why: the first night shot shows the whole house lit up, the twist of the clip",
-            "How: shoot 20-40 min after sunset, slow and wide orbit, smooth sticks."
-          ]
+            "Slow motion ~1.9×",
+            "Shadows lifted"
+          ],
+          "why": "The first night shot shows the whole house lit up, the reveal of the clip.",
+          "how": "About 30 m, camera about 35° down. A very slow, wide orbit.",
+          "edit_note": "Slow motion, about 1.9×. Lift the shadows; keep the lights from clipping."
         },
         {
           "n": 6,
           "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
-          "tip": "Slow orbit around the fire pit, both chairs in frame.",
+          "tip": "Lower, about 10–15 m, camera about 40° down.",
           "transition": "Hard cut",
           "dur_s": 2.4,
           "fx": [
-            "Slow-mo",
-            "Why: a close, warm moment, the life in the house",
-            "How: lower altitude, orbit around the fire, keep both chairs in frame.",
-            "Slot: a ground-camera detail of the fire fits here."
-          ]
+            "Slow motion ~2.3×"
+          ],
+          "why": "A close, warm moment: the life in the house. A ground-camera close-up of the fire fits here.",
+          "how": "Lower, about 10–15 m, camera about 40° down. Slow orbit around the fire pit, both chairs in frame.",
+          "edit_note": "Slow motion, about 2.3×. Hard cut."
         },
         {
           "n": 7,
           "type": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
-          "tip": "Angled view over the lit pool with a slow turn.",
+          "tip": "About 20 m, camera tilted steeply down (60–70°) over the lit pool.",
           "transition": "Hard cut",
           "dur_s": 1.8,
           "fx": [
-            "Why: brings back the pool from shot 4, now at night, so the viewer sees the same place in a new light",
-            "How: camera tilted down over the lit pool, slow turn."
-          ]
+            "Slow motion ~1.8×"
+          ],
+          "why": "Brings back the pool from shot 4, now at night, so the viewer sees the same place in a new light.",
+          "how": "About 20 m, camera tilted steeply down (60–70°) over the lit pool. A slow turn.",
+          "edit_note": "Slow motion, about 1.8×. Hard cut."
         },
         {
           "n": 8,
           "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
-          "tip": "Finish on the lit facade with a slow orbit from the street side.",
+          "tip": "From the street side, about 8–12 m, camera about 15° down.",
           "transition": "Hard cut",
           "dur_s": 4.8,
           "fx": [
-            "Fade out with the music",
-            "Why: end where the clip started, at the front of the house, now lit",
-            "How: street side, slow orbit, hold the shot longer than the others."
-          ]
+            "Slow motion ~2.6×",
+            "Fade out with the music"
+          ],
+          "why": "End where the clip started, at the front of the house, now lit. The longest shot lets the viewer stay with it.",
+          "how": "From the street side, about 8–12 m, camera about 15° down. A slow orbit across the facade.",
+          "edit_note": "Slow motion, about 2.6× (shoot 60 fps or more). Fade out with the music (1 s)."
         }
       ],
       "end_transition": "Fade out"
@@ -2088,7 +2116,14 @@
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-re-lifestyle.jpg",
     "pack": "real_estate_creator_pack",
-    "plan_tip": "shoot the night shots 20-40 min after sunset, while the sky still has some colour; use a slow, smooth stick so the low shutter speed doesn't blur the shot."
+    "plan_tip": "shoot the night shots 20-40 min after sunset, while the sky still has some colour; use a slow, smooth stick so the low shutter speed doesn't blur the shot.",
+    "before_fly": [
+      "Book two sessions on the same day: the day shots in the afternoon, the night shots 20–40 min after sunset while the sky still has some blue. A fully dark sky looks flat.",
+      "Ask the owner to switch on every light: interior, pool, garden, fire pit. Open the curtains.",
+      "Day: 4K at 60 fps for all shots, because the whole plan plays in slow motion. Shutter 1/120 with ND filters.",
+      "Night: 4K at 30 fps, shutter 1/60, ISO as low as the picture allows (try to stay at or below 800). Fly very slowly and smoothly; night footage shows every jerk."
+    ],
+    "edit_recipe": "The whole clip is slow, about 1.5–2.5× slower than real time. Day shots first, then one hard cut to night on the strongest moment of the music. Lift the shadows a little in the night shots and keep the lights from clipping. Fade in from black (0.7 s) and out with the music (1 s)."
   },
   {
     "kind": "move",

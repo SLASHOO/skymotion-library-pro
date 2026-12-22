@@ -636,6 +636,10 @@ const root = document.getElementById("sm-plan-v3-root");
         note: getStepNote(step, edit, move),
         transition: getStepTransition(step, edit, move),
         fx: Array.isArray(edit?.fx) ? edit.fx.filter(Boolean) : [],
+        // Pro notes for the shot card: why the shot sits here, how to fly it, how it is cut.
+        why: String(edit?.why || "").trim(),
+        how: String(edit?.how || "").trim(),
+        editNote: String(edit?.edit_note || "").trim(),
         hasCutLength: Number.isFinite(Number(edit?.dur_s)) && Number(edit?.dur_s) > 0,
         repeat: Math.max(1, Math.floor(Number(edit?.repeat) || 1)),
         powered: firstFilled(
@@ -716,11 +720,24 @@ const root = document.getElementById("sm-plan-v3-root");
       const end = start + Number(shots[activeStepIndex]?.dur || 0);
       timecode = `${formatTimecode(start)}–${formatTimecode(end)}`;
     }
-    const activeFx = shots[activeStepIndex]?.fx || [];
+    const activeShot = shots[activeStepIndex] || {};
+    const activeFx = activeShot.fx || [];
     const fxParts = [timecode, ...activeFx].filter(Boolean);
-    const fxHtml = fxParts.length
+    let fxHtml = fxParts.length
       ? `<div class="spv3Montage__fx">${fxParts.map(escapeHtml).join(" · ")}</div>`
       : "";
+    // Shots with pro notes: a short "Why" line plus a Details button that opens the shot card.
+    if (activeShot.why) {
+      fxHtml = `
+        <div class="spv3Montage__fx spv3Montage__fx--info">
+          ${timecode ? `<span class="spv3InfoLine__tc">${escapeHtml(timecode)}</span>` : ""}
+          <span class="spv3InfoLine__why"><b>Why:</b> ${escapeHtml(activeShot.why)}</span>
+          <button class="spv3InfoBtn" type="button" data-spv3-info aria-label="Show shot details">
+            <span class="spv3InfoBtn__open">Details</span><span class="spv3InfoBtn__close">Hide</span>
+          </button>
+        </div>
+      `;
+    }
 
     return `
       <div class="spv3Montage">
@@ -827,6 +844,33 @@ const root = document.getElementById("sm-plan-v3-root");
     const moveUrl = getStepMoveUrl(step, move);
     const moveRef = getStepMoveRef(step);
 
+    // Shot card (opened with Details): dims the video and shows Why / How / Edit as large text.
+    const shots = getTimelineShots(plan, allItems);
+    const shot = shots[stepIndex] || {};
+    let infoHtml = "";
+    if (shot.why || shot.how || shot.editNote) {
+      let meta = `Shot ${stepIndex + 1} of ${shots.length}`;
+      if (shots.length && shots.every((s) => s.hasCutLength)) {
+        const start = shots.slice(0, stepIndex).reduce((sum, s) => sum + Number(s.dur || 0), 0);
+        meta += ` · ${formatTimecode(start)}–${formatTimecode(start + Number(shot.dur || 0))}`;
+      }
+      const block = (label, text) => text
+        ? `<div class="spv3Info__col"><p class="spv3Info__lbl">${label}</p><p class="spv3Info__txt">${escapeHtml(text)}</p></div>`
+        : "";
+      infoHtml = `
+        <div class="spv3Info" data-spv3-info aria-hidden="true">
+          <div class="spv3Info__in">
+            <div class="spv3Info__meta">${escapeHtml(meta)}</div>
+            <div class="spv3Info__grid">
+              ${block("Why here", shot.why)}
+              ${block("How to shoot", shot.how)}
+              ${block("Edit", shot.editNote)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     return `
       <section class="spv3__slide">
         <div class="spv3Step">
@@ -852,6 +896,8 @@ const root = document.getElementById("sm-plan-v3-root");
             >
               <span class="spv3PlayIcon"></span>
             </button>
+
+            ${infoHtml}
           </div>
 
           <div class="spv3Step__bottom">
@@ -1032,6 +1078,7 @@ const root = document.getElementById("sm-plan-v3-root");
     totalSlides = 1 + (Array.isArray(plan?.steps) ? plan.steps.length : 0);
     activeSlide = 0;
     navLocked = false;
+    modal.classList.remove("is-info-open");
 
     setPlanViewportHeight();
     window.scrollTo(0, 0);
@@ -1134,6 +1181,16 @@ const root = document.getElementById("sm-plan-v3-root");
   }
 
   // Low landscape phones: the segment bar (one segment per shot) jumps to that shot. The bar is hidden by CSS elsewhere.
+  // Shot card: Details (or a tap on the open card) toggles it; it stays open while you move between shots.
+  modal.addEventListener("click", (e) => {
+    const info = e.target.closest && e.target.closest("[data-spv3-info]");
+    if (!info) return;
+    const open = !modal.classList.contains("is-info-open");
+    modal.classList.toggle("is-info-open", open);
+    modal.querySelectorAll(".spv3Info").forEach((el) => el.setAttribute("aria-hidden", open ? "false" : "true"));
+    emit("sm:plan_shot_card", { open, title: currentPlan?.title || "", slide: activeSlide });
+  });
+
   modal.addEventListener("click", (e) => {
     const seg = e.target.closest && e.target.closest("[data-spv3-seg]");
     if (!seg) return;

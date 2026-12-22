@@ -989,3 +989,93 @@
 @media (max-height:560px) and (orientation:landscape){
   #sm-plan-v3-root .spv3Montage__fx{ display:none; }
 }
+
+/* ---- Shot card (Details): dims the move video and shows Why / How / Edit ---- */
+#sm-plan-v3-root .spv3Montage__fx--info{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+  color:rgba(255,255,255,.74);
+}
+#sm-plan-v3-root .spv3InfoLine__tc{ color:rgba(255,255,255,.5); white-space:nowrap; }
+#sm-plan-v3-root .spv3InfoLine__why{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#sm-plan-v3-root .spv3InfoLine__why b{ color:#fff; font-weight:800; }
+#sm-plan-v3-root .spv3InfoBtn{
+  flex:0 0 auto;
+  margin-left:auto;
+  padding:3px 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  font:inherit;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+}
+#sm-plan-v3-root .spv3InfoBtn:hover{ background:rgba(255,255,255,.12); }
+#sm-plan-v3-root .spv3InfoBtn__close{ display:none; }
+#sm-plan-v3-root .is-info-open .spv3InfoBtn__open{ display:none; }
+#sm-plan-v3-root .is-info-open .spv3InfoBtn__close{ display:inline; }
+#sm-plan-v3-root .is-info-open .spv3InfoLine__why{ visibility:hidden; }
+
+#sm-plan-v3-root .spv3Step__poster{ transition:filter .3s ease, transform .3s ease; }
+#sm-plan-v3-root .is-info-open .spv3Step__poster{ filter:brightness(.26) blur(3px); transform:scale(1.03); }
+#sm-plan-v3-root .spv3PlayBtn{ transition:opacity .2s ease; }
+#sm-plan-v3-root .is-info-open .spv3PlayBtn{ opacity:0; pointer-events:none; }
+
+#sm-plan-v3-root .spv3Info{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:96px 6% 36px;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease;
+  cursor:pointer;
+}
+#sm-plan-v3-root .is-info-open .spv3Info{ opacity:1; pointer-events:auto; }
+#sm-plan-v3-root .spv3Info__in{ width:100%; max-width:980px; }
+#sm-plan-v3-root .spv3Info__meta{
+  margin-bottom:18px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.72);
+}
+#sm-plan-v3-root .spv3Info__grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px; }
+#sm-plan-v3-root .spv3Info__lbl{
+  margin:0 0 6px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#f2a93b;
+}
+#sm-plan-v3-root .spv3Info__txt{
+  margin:0;
+  font-size:clamp(14px, 1.15vw, 17px);
+  line-height:1.5;
+  color:#f1f1f4;
+  text-shadow:0 2px 12px rgba(0,0,0,.5);
+}
+
+@media (max-width:900px){
+  #sm-plan-v3-root .spv3Info{ align-items:flex-start; padding:100px 18px 18px; overflow-y:auto; }
+  #sm-plan-v3-root .spv3Info__grid{ grid-template-columns:1fr; gap:14px; }
+  #sm-plan-v3-root .spv3Info__meta{ margin-bottom:12px; font-size:11px; }
+  #sm-plan-v3-root .spv3Info__txt{ font-size:14px; line-height:1.45; }
+  #sm-plan-v3-root .spv3InfoLine__tc{ display:none; }
+}
+
+/* low landscape phones hide the fx line, so the card has no button there: keep it closed */
+@media (max-height:560px) and (orientation:landscape){
+  #sm-plan-v3-root .spv3Info{ display:none; }
+  #sm-plan-v3-root .is-info-open .spv3Step__poster{ filter:saturate(1.04) contrast(1.03) brightness(.94); transform:none; }
+  #sm-plan-v3-root .is-info-open .spv3PlayBtn{ opacity:1; pointer-events:auto; }
+}
