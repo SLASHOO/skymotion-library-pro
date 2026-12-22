@@ -676,8 +676,10 @@ const root = document.getElementById("sm-plan-v3-root");
 
       const clip = `
         <div
-          class="spv3TimelineFlow__clip spv3TimelineFlow__clip--${tone} ${index === activeStepIndex ? "is-active" : ""}"
+          class="spv3TimelineFlow__clip spv3TimelineFlow__clip--${tone} ${index === activeStepIndex ? "is-active" : ""}${shot.why ? " has-notes" : ""}"
           style="width:${width}px"
+          data-spv3-shot="${index + 1}"
+          ${shot.why ? `role="button" tabindex="0" aria-label="${escapeHtml(shot.shortName)}: show shot details"` : ""}
         >
           <span class="spv3TimelineFlow__num">${String(index + 1).padStart(2, "0")}</span>
           <span class="spv3TimelineFlow__name">${escapeHtml(shot.shortName)}${shot.repeat > 1 ? ` ×${shot.repeat}` : ""}</span>
@@ -726,15 +728,13 @@ const root = document.getElementById("sm-plan-v3-root");
     let fxHtml = fxParts.length
       ? `<div class="spv3Montage__fx">${fxParts.map(escapeHtml).join(" · ")}</div>`
       : "";
-    // Shots with pro notes: a short "Why" line plus a Details button that opens the shot card.
+    // Shots with pro notes: a short "Why" line; tapping a shot in the timeline opens its card.
     if (activeShot.why) {
       fxHtml = `
         <div class="spv3Montage__fx spv3Montage__fx--info">
           ${timecode ? `<span class="spv3InfoLine__tc">${escapeHtml(timecode)}</span>` : ""}
           <span class="spv3InfoLine__why"><b>Why:</b> ${escapeHtml(activeShot.why)}</span>
-          <button class="spv3InfoBtn" type="button" data-spv3-info aria-label="Show shot details">
-            <span class="spv3InfoBtn__open">Details</span><span class="spv3InfoBtn__close">Hide</span>
-          </button>
+          <span class="spv3InfoLine__hint">Tap a shot for details</span>
         </div>
       `;
     }
@@ -858,9 +858,12 @@ const root = document.getElementById("sm-plan-v3-root");
         ? `<div class="spv3Info__col"><p class="spv3Info__lbl">${label}</p><p class="spv3Info__txt">${escapeHtml(text)}</p></div>`
         : "";
       infoHtml = `
-        <div class="spv3Info" data-spv3-info aria-hidden="true">
+        <div class="spv3Info" aria-hidden="true">
           <div class="spv3Info__in">
-            <div class="spv3Info__meta">${escapeHtml(meta)}</div>
+            <div class="spv3Info__head">
+              <div class="spv3Info__meta">${escapeHtml(meta)}</div>
+              <button class="spv3Info__close" type="button" data-spv3-info-close aria-label="Close shot details">✕</button>
+            </div>
             <div class="spv3Info__grid">
               ${block("Why here", shot.why)}
               ${block("How to shoot", shot.how)}
@@ -1181,14 +1184,39 @@ const root = document.getElementById("sm-plan-v3-root");
   }
 
   // Low landscape phones: the segment bar (one segment per shot) jumps to that shot. The bar is hidden by CSS elsewhere.
-  // Shot card: Details (or a tap on the open card) toggles it; it stays open while you move between shots.
-  modal.addEventListener("click", (e) => {
-    const info = e.target.closest && e.target.closest("[data-spv3-info]");
-    if (!info) return;
-    const open = !modal.classList.contains("is-info-open");
+  // Shot card: tap a shot in the timeline to open its card (tap the current shot again to close);
+  // the ✕ on the card closes it. It stays open while you move between shots.
+  function setInfoOpen(open) {
     modal.classList.toggle("is-info-open", open);
     modal.querySelectorAll(".spv3Info").forEach((el) => el.setAttribute("aria-hidden", open ? "false" : "true"));
     emit("sm:plan_shot_card", { open, title: currentPlan?.title || "", slide: activeSlide });
+  }
+
+  function onShotPick(el) {
+    const slide = Number(el.getAttribute("data-spv3-shot"));
+    if (!Number.isFinite(slide)) return;
+    const hasNotes = el.classList.contains("has-notes");
+    if (slide === activeSlide) {
+      if (hasNotes) setInfoOpen(!modal.classList.contains("is-info-open"));
+      return;
+    }
+    goTo(slide, true);
+    if (hasNotes && !modal.classList.contains("is-info-open")) setInfoOpen(true);
+  }
+
+  modal.addEventListener("click", (e) => {
+    if (!e.target.closest) return;
+    if (e.target.closest("[data-spv3-info-close]")) { setInfoOpen(false); return; }
+    const shot = e.target.closest("[data-spv3-shot]");
+    if (shot) onShotPick(shot);
+  });
+
+  modal.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const shot = e.target.closest && e.target.closest("[data-spv3-shot].has-notes");
+    if (!shot) return;
+    e.preventDefault();
+    onShotPick(shot);
   });
 
   modal.addEventListener("click", (e) => {
