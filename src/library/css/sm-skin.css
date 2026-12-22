@@ -2093,6 +2093,8 @@ body.sm-pack-detail-open #sm-library-scope .sm-pro-pack-bg{ display:none !import
   #sm-library-scope .sm-pk__soongrid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   #sm-library-scope .sm-pk__soongrid .sm-pk__soon:nth-child(4){ display:grid; }
 }
+/* real plans/moves of the pack: same tiles as the lessons, in the slot grid, always 16:10 */
+#sm-library-scope .sm-pk__grid .sm-pk__tile{ aspect-ratio:16/10; min-height:96px; }
 #sm-library-scope .sm-pk__sig{ margin:40px 0 0; padding:0; text-align:left; font-size:13px; line-height:1.4; letter-spacing:.01em; color:#858585; }
 /* the old pack screens forced the page to be at least one screen tall: that left a big hole above the site footer */
 body #sm-library-scope .sm-pk.sm-pro-pack-detail-screen,

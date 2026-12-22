@@ -1036,6 +1036,9 @@
 
   let allItems = [];
   let packCatalog = [];   // creator packs from the catalog (kind:"pack", with their lessons) — not moves/plans
+  // Plans/moves that belong to a pack (catalog field `pack`). They join the library only while packs are
+  // visible (?packs=1), so nobody else sees them in Plans/Moves.
+  let packOnlyItems = [];
   let filtered = [];
   let visibleCount = 12;
   let activeProTab = "all";
@@ -1777,12 +1780,14 @@
     const itemId = String(card.dataset.itemId || "");
     if (!itemId) return null;
 
-    return filtered.find((item) => {
+    const matches = (item) => {
       const itemKind = isPlan(item) ? "plan" : "move";
       if (kind && kind !== itemKind) return false;
       const id = isPlan(item) ? String(item?.id || item?.title || "") : String(getVideoId(item));
       return id === itemId || String(item?.title || "") === itemId;
-    }) || null;
+    };
+    // pack screen tiles can point at items the current filters hide
+    return filtered.find(matches) || allItems.find(matches) || null;
   }
 
 
@@ -3159,6 +3164,28 @@
     safeText(matchCount, String(moves.length + plans.length));
   }
 
+  // Plans and moves a pack really has: plans marked `pack` in the catalog (loaded only while packs are
+  // visible) and every move their shots use, plus moves marked `pack`. Empty lists = nothing delivered yet.
+  function getPackLibraryContent(pack) {
+    const packId = String(pack?.id || "");
+    const plans = allItems.filter((x) => isPlan(x) && String(x?.pack || "") === packId);
+    const seen = new Set();
+    const moves = [];
+    const addMove = (m) => {
+      if (!m) return;
+      const key = String(getVideoId(m)).toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      moves.push(m);
+    };
+    plans.forEach((p) => (Array.isArray(p?.edit?.shots) ? p.edit.shots : []).forEach((s) => {
+      const ref = String(s?.type || "").toLowerCase();
+      addMove(allItems.find((x) => !isPlan(x) && String(getVideoId(x)).toLowerCase() === ref));
+    }));
+    allItems.filter((x) => !isPlan(x) && String(x?.pack || "") === packId).forEach(addMove);
+    return { plans, moves };
+  }
+
   // Pack screen "Split + Bento": info panel (title, author, lessons/plans/moves, checklist) + lesson tiles +
   // "In development" slots for what the creator has not delivered. One markup for every width; CSS decides
   // the layout (split from 900px up). Used while the pack has contentInDev; other packs keep the old screens.
@@ -3197,6 +3224,26 @@
     const soon = (count) => Array.from({ length: count }, (_, i) =>
       `<div class="sm-pk__soon" style="--i:${lessons.length + i}">In development</div>`).join("");
 
+    // Real plans/moves of this pack (catalog field `pack`); "In development" slots while there are none.
+    const content = getPackLibraryContent(pack);
+    const itemTile = (x, i, kind) => {
+      const isPlanTile = kind === "plan";
+      const id = isPlanTile ? String(x?.id || "") : String(getVideoId(x));
+      const thumb = isPlanTile ? getPlanCover(x) : pickThumb(x?.thumb, x?.poster, x?.image, FALLBACK_THUMB);
+      const shots = Number(x?.meta?.shots_count) || (Array.isArray(x?.edit?.shots) ? x.edit.shots.length : 0);
+      const sub = isPlanTile ? (shots ? `${shots} shots` : "Plan") : (x?.duration || formatSeconds(x?.duration_s) || "");
+      return `
+      <button class="sm-pk__tile sm-pk__item" type="button" style="--i:${lessons.length + i}" data-kind="${kind}" data-item-id="${escapeHtml(id)}" aria-label="Open ${escapeHtml(x?.title || "")}">
+        <img class="sm-pk__img" src="${escapeHtml(thumb || FALLBACK_THUMB)}" alt="" loading="lazy" decoding="async">
+        <span class="sm-pk__play" aria-hidden="true">${playSvg}</span>
+        <span class="sm-pk__tt">${escapeHtml(x?.title || "")}${sub ? `<small>${escapeHtml(sub)}</small>` : ""}</span>
+      </button>`;
+    };
+    const plansHtml = content.plans.length ? content.plans.map((p, i) => itemTile(p, i, "plan")).join("") : soon(4);
+    const movesHtml = content.moves.length ? content.moves.map((m, i) => itemTile(m, content.plans.length + i, "move")).join("") : soon(4);
+    const plansKv = content.plans.length ? `<b>${content.plans.length}</b>` : `<b class="is-dim">Soon</b>`;
+    const movesKv = content.moves.length ? `<b>${content.moves.length}</b>` : `<b class="is-dim">Soon</b>`;
+
     grid.innerHTML = "";
     if (resultsHead) resultsHead.style.display = "none";
     if (moreBtn) moreBtn.style.display = "none";
@@ -3225,8 +3272,8 @@
           </div>` : ""}
           <ul class="sm-pk__kv">
             <li><span>Lessons</span><b>${lessons.length}</b></li>
-            <li><span>Plans</span><b class="is-dim">Soon</b></li>
-            <li><span>Moves</span><b class="is-dim">Soon</b></li>
+            <li><span>Plans</span>${plansKv}</li>
+            <li><span>Moves</span>${movesKv}</li>
           </ul>
           ${checklistBtn("sm-pk__chk--side")}
         </aside>
@@ -3236,10 +3283,10 @@
           <div class="sm-pk__bento">${tiles}</div>
 
           <h2 class="sm-pk__sec">Plans</h2>
-          <div class="sm-pk__soongrid">${soon(4)}</div>
+          <div class="sm-pk__soongrid${content.plans.length ? " sm-pk__grid" : ""}">${plansHtml}</div>
 
           <h2 class="sm-pk__sec">Moves</h2>
-          <div class="sm-pk__soongrid">${soon(4)}</div>
+          <div class="sm-pk__soongrid${content.moves.length ? " sm-pk__grid" : ""}">${movesHtml}</div>
 
           ${checklistBtn("sm-pk__chk--end")}
           <p class="sm-pk__sig">Learn. Create. Elevate.</p>
@@ -4753,14 +4800,15 @@
       return;
     }
 
-    const card = e.target.closest(".card, .cardPlan, .sm-pro-move-row, .sm-pro-pack-move-card, .sm-pro-pack-plan-card");
+    const card = e.target.closest(".card, .cardPlan, .sm-pro-move-row, .sm-pro-pack-move-card, .sm-pro-pack-plan-card, .sm-pk__item");
     if (!card) return;
 
     const item = getLibraryItemFromCard(card);
     if (!item) return;
 
     const idx = getItemFilteredIndex(item);
-    if (!Number.isFinite(idx) || idx < 0) return;
+    // A plan opens from anywhere (pack screen too); a move needs its place in the current list for the player.
+    if ((!Number.isFinite(idx) || idx < 0) && !isPlan(item)) return;
 
     const saveBtn = e.target.closest(".sm-save");
 
@@ -4899,7 +4947,8 @@
       const json = await res.json();
       const rawCatalog = Array.isArray(json) ? json : [];
       packCatalog = rawCatalog.filter((x) => x?.kind === "pack");
-      const legacyItems = rawCatalog.filter((x) => x?.kind !== "pack");
+      packOnlyItems = rawCatalog.filter((x) => x?.kind !== "pack" && x?.pack);
+      const legacyItems = rawCatalog.filter((x) => x?.kind !== "pack" && !x?.pack);
       // Pack lesson videos live in the same Bunny library as moves; they must never show up in Moves.
       const lessonVideoIds = new Set(
         packCatalog.flatMap((p) => (Array.isArray(p?.lessons) ? p.lessons : [])
@@ -4971,6 +5020,11 @@
       const moves = freeFirst(items.filter((x) => !isPlan(x)));
 
       allItems = [...plans, ...moves];
+      if (PRO_PACKS_VISIBLE && packOnlyItems.length) {
+        const known = new Set(allItems.map((x) => String(getVideoId(x)).toLowerCase()));
+        const extra = packOnlyItems.filter((x) => !known.has(String(getVideoId(x)).toLowerCase()));
+        allItems = [...plans, ...extra.filter(isPlan), ...moves, ...extra.filter((x) => !isPlan(x))];
+      }
       isInitialLoading = false;
 
       applyFilters();

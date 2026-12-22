@@ -1696,6 +1696,429 @@
     "teaser": true
   },
   {
+    "kind": "plan",
+    "id": "plan-re-overview",
+    "title": "Overview",
+    "description": "8 shots. Shows the whole estate and its size: from a wide approach to a fly-over of the property and a final pull-back to the neighbourhood. Drone only. The idea: alternate wide and close shots, so the viewer keeps getting both the details and the size of the place.",
+    "result_video": null,
+    "intro_video": {
+      "desktop_id": "bd43abc0-addc-46ac-8ab1-ce00b7db358c",
+      "mobile_id": "832137dc-4c2e-4ef5-a55a-5cc5b99b4ba8"
+    },
+    "final_clip_duration_s": 31,
+    "meta": {
+      "shoot_time_min": 25,
+      "difficulty": "Advanced",
+      "shots_count": 8
+    },
+    "env": [
+      "open",
+      "urban"
+    ],
+    "subject": [
+      "building",
+      "landscape"
+    ],
+    "risk": [
+      "some_risks"
+    ],
+    "pilot": [
+      "normal",
+      "experiment"
+    ],
+    "mood": [
+      "epic",
+      "wow",
+      "dynamic"
+    ],
+    "edit": {
+      "shots": [
+        {
+          "n": 1,
+          "type": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
+          "tip": "Start high and wide, then push in slowly toward the estate.",
+          "transition": "Hard cut",
+          "dur_s": 3.3,
+          "fx": [
+            "Slight slow-mo",
+            "Why: open wide, so the viewer sees the whole estate and where it sits before any detail",
+            "How: high altitude, camera about 30° down, slow and even forward speed."
+          ]
+        },
+        {
+          "n": 2,
+          "type": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
+          "tip": "Start close on the facade and pull straight back to reveal the pool in front.",
+          "transition": "Hard cut",
+          "dur_s": 4.8,
+          "fx": [
+            "Normal speed",
+            "Why: after the wide opener, jump close; the pull-back turns one detail into the whole front of the house",
+            "How: start at entrance height, level camera, pull straight back without climbing."
+          ]
+        },
+        {
+          "n": 3,
+          "type": "aa2dd048-de17-430d-ad5e-81924f3d723e",
+          "tip": "Slide sideways along the balcony and keep the near wall in frame for depth.",
+          "transition": "Hard cut",
+          "dur_s": 3.3,
+          "fx": [
+            "Why: a close, slow detail shot gives the eye a rest before the fast fly-over",
+            "How: fly close to the facade, keep something in the foreground so the parallax shows depth."
+          ]
+        },
+        {
+          "n": 4,
+          "type": "a32d6449-f7f1-43d1-bb97-f9d636beb2e3",
+          "tip": "Tilt the camera down about 45° before you start, then push forward and add a smooth right yaw. The drone flies over the house in a wide arc.",
+          "transition": "Hard cut",
+          "dur_s": 6.5,
+          "fx": [
+            "Speed ramp in the middle (fast, with motion blur), then slow down to show the house",
+            "Why: the energy peak of the clip; the speed change wakes the viewer up halfway through",
+            "How: set the tilt before take-off of the pass, keep the height steady, shoot the move slowly; the speed is added in the edit."
+          ]
+        },
+        {
+          "n": 5,
+          "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+          "tip": "Orbit the whole property from a high side angle at a steady speed.",
+          "transition": "Hard cut",
+          "dur_s": 3.0,
+          "fx": [
+            "Why: after the fast shot, a calm wide orbit shows the full layout of house, pool and garden",
+            "How: high side angle, keep the house in the centre, constant radius."
+          ]
+        },
+        {
+          "n": 6,
+          "type": "a3c2c7dc-943f-467a-a161-7312e8cda3e6",
+          "tip": "Camera straight down over the roof, rise steadily to show the full plot.",
+          "transition": "Hard cut",
+          "dur_s": 3.8,
+          "fx": [
+            "Why: the graphic top-down view shows the shape and size of the plot, which no other angle can",
+            "How: hover over the middle of the roof, camera at 90°, rise straight up at a steady speed."
+          ]
+        },
+        {
+          "n": 7,
+          "type": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
+          "tip": "Rise over the entrance and the driveway.",
+          "transition": "Hard cut",
+          "dur_s": 2.6,
+          "fx": [
+            "Fast whip with motion blur at the end, used as the transition",
+            "Why: the whip carries the energy straight into the final pull-back",
+            "How: rise in front of the entrance; add the whip in the edit, or with a quick yaw at the very end of the shot."
+          ]
+        },
+        {
+          "n": 8,
+          "type": "3717c15d-1a24-4682-b07f-c48df9b60c8c",
+          "tip": "Pull back and up with a slight yaw to show the estate inside its neighbourhood.",
+          "transition": "Whip (blur)",
+          "dur_s": 3.4,
+          "fx": [
+            "Fade out with the music",
+            "Why: end on context, where the house is and what surrounds it; it is the last thing a buyer remembers",
+            "How: pull back and climb at the same time, add a slight yaw, keep the house in frame until the end."
+          ]
+        }
+      ],
+      "end_transition": "Fade out"
+    },
+    "steps": [
+      {
+        "id": "plan-re-overview_s1",
+        "title": "Push In",
+        "shot_ref": 1,
+        "move_ref": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-overview_s2",
+        "title": "Pull Away Reveal",
+        "shot_ref": 2,
+        "move_ref": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-overview_s3",
+        "title": "Sideways Parallax",
+        "shot_ref": 3,
+        "move_ref": "aa2dd048-de17-430d-ad5e-81924f3d723e",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-overview_s4",
+        "title": "Arc Push",
+        "shot_ref": 4,
+        "move_ref": "a32d6449-f7f1-43d1-bb97-f9d636beb2e3",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-overview_s5",
+        "title": "Basic Orbit",
+        "shot_ref": 5,
+        "move_ref": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-overview_s6",
+        "title": "Rocket Rise",
+        "shot_ref": 6,
+        "move_ref": "a3c2c7dc-943f-467a-a161-7312e8cda3e6",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-overview_s7",
+        "title": "Rise Reveal",
+        "shot_ref": 7,
+        "move_ref": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-overview_s8",
+        "title": "Expanding Reveal",
+        "shot_ref": 8,
+        "move_ref": "3717c15d-1a24-4682-b07f-c48df9b60c8c",
+        "transition": "Whip (blur)"
+      }
+    ],
+    "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-re-overview.jpg",
+    "pack": "real_estate_creator_pack"
+  },
+  {
+    "kind": "plan",
+    "id": "plan-re-lifestyle",
+    "title": "Lifestyle",
+    "description": "8 shots. Shows how it feels to live there: a day walk-through of the house and yard, then a hard cut to night with the lit pool, fire pit and facade. Drone shots plus marked slots for interior and ground-camera shots. The idea: the day shows the house, the night shows the life in it.",
+    "result_video": null,
+    "intro_video": {
+      "desktop_id": "53bf456a-07ab-413a-8bd8-4de6a77d31da",
+      "mobile_id": "91e4eb53-8c84-40af-8c98-2837165e230a"
+    },
+    "final_clip_duration_s": 22,
+    "meta": {
+      "shoot_time_min": 40,
+      "difficulty": "Intermediate",
+      "shots_count": 8
+    },
+    "env": [
+      "open",
+      "near_objects"
+    ],
+    "subject": [
+      "building",
+      "atmosphere"
+    ],
+    "risk": [
+      "calm",
+      "some_risks"
+    ],
+    "pilot": [
+      "normal"
+    ],
+    "mood": [
+      "smooth",
+      "epic"
+    ],
+    "edit": {
+      "shots": [
+        {
+          "n": 1,
+          "type": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
+          "tip": "Low, slow approach to the street facade and the gate.",
+          "transition": "Hard cut",
+          "dur_s": 3.2,
+          "fx": [
+            "Slow-mo",
+            "Why: start the way a guest arrives, from the street to the gate",
+            "How: low altitude, level camera, very slow forward speed."
+          ]
+        },
+        {
+          "n": 2,
+          "type": "aa2dd048-de17-430d-ad5e-81924f3d723e",
+          "tip": "Slide past the tower with a palm or roof edge in the foreground.",
+          "transition": "Hard cut",
+          "dur_s": 2.1,
+          "fx": [
+            "Slow-mo",
+            "Why: a short detail shot of the architecture keeps the slow, calm mood",
+            "How: fly close past the tower, keep a palm or roof edge in the foreground."
+          ]
+        },
+        {
+          "n": 3,
+          "type": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
+          "tip": "Ease back slowly from the backyard pool and terrace.",
+          "transition": "Hard cut",
+          "dur_s": 2.5,
+          "fx": [
+            "Slow-mo",
+            "Why: shows where people live outside: the pool, the terrace, the garden",
+            "How: start close over the terrace and pull back slowly.",
+            "Slot: an interior or ground-camera shot fits here."
+          ]
+        },
+        {
+          "n": 4,
+          "type": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
+          "tip": "Camera straight down over the pool, slow yaw, sinking slightly.",
+          "transition": "Hard cut",
+          "dur_s": 2.8,
+          "fx": [
+            "Slow-mo",
+            "Hard cut to night on a strong beat or line of the music",
+            "Why: the last day shot is graphic and calm, so the cut to night feels like a twist",
+            "How: hover over the pool, camera at 90°, slow yaw, descend a little."
+          ]
+        },
+        {
+          "n": 5,
+          "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+          "tip": "Night: a slow, wide orbit of the lit house and pool.",
+          "transition": "Hard cut to night",
+          "dur_s": 2.0,
+          "fx": [
+            "Lift the shadows a little; keep the lights from clipping",
+            "Why: the first night shot shows the whole house lit up, the twist of the clip",
+            "How: shoot 20-40 min after sunset, slow and wide orbit, smooth sticks."
+          ]
+        },
+        {
+          "n": 6,
+          "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+          "tip": "Slow orbit around the fire pit, both chairs in frame.",
+          "transition": "Hard cut",
+          "dur_s": 2.4,
+          "fx": [
+            "Slow-mo",
+            "Why: a close, warm moment, the life in the house",
+            "How: lower altitude, orbit around the fire, keep both chairs in frame.",
+            "Slot: a ground-camera detail of the fire fits here."
+          ]
+        },
+        {
+          "n": 7,
+          "type": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
+          "tip": "Angled view over the lit pool with a slow turn.",
+          "transition": "Hard cut",
+          "dur_s": 1.8,
+          "fx": [
+            "Why: brings back the pool from shot 4, now at night, so the viewer sees the same place in a new light",
+            "How: camera tilted down over the lit pool, slow turn."
+          ]
+        },
+        {
+          "n": 8,
+          "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+          "tip": "Finish on the lit facade with a slow orbit from the street side.",
+          "transition": "Hard cut",
+          "dur_s": 4.8,
+          "fx": [
+            "Fade out with the music",
+            "Why: end where the clip started, at the front of the house, now lit",
+            "How: street side, slow orbit, hold the shot longer than the others."
+          ]
+        }
+      ],
+      "end_transition": "Fade out"
+    },
+    "steps": [
+      {
+        "id": "plan-re-lifestyle_s1",
+        "title": "Push In",
+        "shot_ref": 1,
+        "move_ref": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-lifestyle_s2",
+        "title": "Sideways Parallax",
+        "shot_ref": 2,
+        "move_ref": "aa2dd048-de17-430d-ad5e-81924f3d723e",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-lifestyle_s3",
+        "title": "Pull Away Reveal",
+        "shot_ref": 3,
+        "move_ref": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-lifestyle_s4",
+        "title": "Top-Down Spin",
+        "shot_ref": 4,
+        "move_ref": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-lifestyle_s5",
+        "title": "Basic Orbit",
+        "shot_ref": 5,
+        "move_ref": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+        "transition": "Hard cut to night"
+      },
+      {
+        "id": "plan-re-lifestyle_s6",
+        "title": "Basic Orbit",
+        "shot_ref": 6,
+        "move_ref": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-lifestyle_s7",
+        "title": "Top-Down Spin",
+        "shot_ref": 7,
+        "move_ref": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-re-lifestyle_s8",
+        "title": "Basic Orbit",
+        "shot_ref": 8,
+        "move_ref": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+        "transition": "Hard cut"
+      }
+    ],
+    "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-re-lifestyle.jpg",
+    "pack": "real_estate_creator_pack",
+    "plan_tip": "shoot the night shots 20-40 min after sunset, while the sky still has some colour; use a slow, smooth stick so the low shutter speed doesn't blur the shot."
+  },
+  {
+    "kind": "move",
+    "id": "a32d6449-f7f1-43d1-bb97-f9d636beb2e3",
+    "guid": "a32d6449-f7f1-43d1-bb97-f9d636beb2e3",
+    "title": "Arc Push",
+    "duration_s": 24,
+    "env": [
+      "open",
+      "urban"
+    ],
+    "subject": [
+      "building",
+      "landscape"
+    ],
+    "risk": [
+      "some_risks"
+    ],
+    "pilot": [
+      "normal",
+      "experiment"
+    ],
+    "mood": [
+      "dynamic",
+      "epic"
+    ],
+    "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/move-arc-push.jpg",
+    "pack": "real_estate_creator_pack"
+  },
+  {
     "kind": "pack",
     "id": "real_estate_creator_pack",
     "title": "Real Estate Pack",
