@@ -2862,6 +2862,10 @@
   function renderPackStatsChips(pack, moves, plans) {
     if (pack && pack.contentInDev) {
       const n = Array.isArray(pack.lessons) ? pack.lessons.length : 0;
+      const content = getPackLibraryContent(pack);
+      if (content.plans.length || content.moves.length) {
+        return `${n ? `<span>${n} lessons</span>` : ""}<span>${content.plans.length} plans</span><span>${content.moves.length} moves</span><span>Tips</span>`;
+      }
       return `${n ? `<span>${n} lessons</span>` : ""}<span>Tips</span><span>Moves &amp; plans soon</span>`;
     }
     return `
@@ -3622,13 +3626,16 @@
 
     const movesCount = Number(pack?.movesCount || 10);
     const plansCount = Number(pack?.plansCount || 3);
+    const packContent = pack.contentInDev ? getPackLibraryContent(pack) : { plans: [], moves: [] };
+    const packHasRealContent = packContent.plans.length > 0 || packContent.moves.length > 0;
+    const packInfo = getPackCommercialInfo(pack);
 
     // Desktop home must use the new black Promo Real Estate card.
     // Mobile home and the Packs tab keep the existing card behavior.
     if (activeProTab === "all" && isProDesktopLayout()) {
       const title = "Real Estate Pack";
       const badge = "BY AIR4FUTURE";
-      const line = "For paid property shoots · 30–60s property reel · 5 hero shots";
+      const line = `${packInfo.intent} · ${packInfo.output}`;
 
       return `
         <article class="sm-pro-pack-card sm-pro-pack-card--home-promo-real-estate ${pack.comingSoon ? "sm-pro-pack-card--coming-soon" : ""}" data-pro-pack="${escapeHtml(pack.id)}">
@@ -3666,7 +3673,9 @@
           <div class="sm-pro-pack-meta">
             ${renderPackStatsChips(Object.assign({}, pack, { movesCount, plansCount }), [], [])}
           </div>
-          <p>${escapeHtml((pack.bestFor || []).length ? `Best for: ${pack.bestFor.join(", ")}` : pack.description)}</p>
+          <p>${escapeHtml(packHasRealContent
+            ? `${packInfo.intent} · ${packInfo.output}`
+            : ((pack.bestFor || []).length ? `Best for: ${pack.bestFor.join(", ")}` : pack.description))}</p>
         </div>
 
         <button class="sm-pro-pack-save ${isGenericSaved("pack", pack.id) ? "isSaved" : ""}" type="button" aria-label="${isGenericSaved("pack", pack.id) ? "Unsave pack" : "Save pack"}" data-pro-pack-save="${escapeHtml(pack.id)}">
