@@ -2513,6 +2513,10 @@
               {
                 title: "Scout takeoff/landing spots",
                 text: "On site, before I fly, I walk around and choose a flat, open spot to take off and land, away from people, cars and trees. I always pick a backup spot too, in case the wind changes or someone walks into the area. And I make sure I am allowed to fly there: local rules first, shot second."
+              },
+              {
+                title: "Check registration & insurance",
+                text: "Before any paid job I make sure the paperwork is done. In the EU, a drone over 250 g, or a lighter one with a camera, needs a registered operator ID, and that ID goes on the drone. Liability insurance is required in many countries and worth having everywhere: one accident on a client's property can cost far more than the shoot pays. Rules differ by country, so I check with the national aviation authority before I fly."
               }
             ]
           },
@@ -2570,6 +2574,7 @@
           "Format SD cards",
           "Check drone firmware",
           "Scout takeoff/landing spots",
+          "Check registration & insurance",
           "Keep line of sight",
           "Monitor battery (30% RTH)",
           "Check ND filter if needed",
