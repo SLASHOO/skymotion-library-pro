@@ -2597,22 +2597,43 @@
     const plans = (meta.match(/(\d+)\s*plans/i) || [])[1] || "—";
     const hasChecklist = /checklist/i.test(meta);
     const lessonsN = Array.isArray(pack?.lessons) ? pack.lessons.length : 0;
+    // real plans/moves of the pack (only loaded while packs are visible): count what is really there
+    const content = pack?.contentInDev ? getPackLibraryContent(pack) : { plans: [], moves: [] };
+    const hasRealContent = content.plans.length > 0 || content.moves.length > 0;
     const inside = pack?.contentInDev
-      ? `${lessonsN ? `${lessonsN} lessons · ` : ""}tips · moves & plans soon`
+      ? (hasRealContent
+        ? `${lessonsN ? `${lessonsN} lessons · ` : ""}${content.plans.length} plans · ${content.moves.length} moves · tips`
+        : `${lessonsN ? `${lessonsN} lessons · ` : ""}tips · moves & plans soon`)
       : `${moves} moves · ${plans} plans${hasChecklist ? " · checklist" : ""}`;
     const rawCreator = String(pack?.creator || "").trim();
     const creatorName = (!rawCreator || rawCreator.toLowerCase() === "creator name") ? "air4future" : rawCreator;
     const creatorBadge = `BY ${creatorName.toUpperCase()}`;
 
+    // Facts from the pack's real plans: clip length, shots per plan, difficulty, shoot time.
+    const span = (values, unit) => {
+      const v = values.map(Number).filter((n) => Number.isFinite(n) && n > 0);
+      if (!v.length) return "";
+      const lo = Math.min(...v);
+      const hi = Math.max(...v);
+      return lo === hi ? `${lo}${unit}` : `${lo}–${hi}${unit}`;
+    };
+    const planClips = span(content.plans.map((p) => p?.final_clip_duration_s), "s");
+    const planShots = span(content.plans.map((p) => p?.meta?.shots_count || (p?.edit?.shots || []).length), "");
+    const planTimes = span(content.plans.map((p) => p?.meta?.shoot_time_min), " min shoot");
+    const planLevels = Array.from(new Set(content.plans.map((p) => p?.meta?.difficulty).filter(Boolean))).join(" / ");
+    const realOutput = [planClips && `${planClips} property clips`, planShots && `${planShots}-shot plans`].filter(Boolean).join(" · ");
+
     if (id.includes("real") || title.includes("test")) {
       return {
         badge: creatorBadge,
         cardTitle: "Real Estate Pack",
-        intent: "For paid property shoots",
-        output: "30–60s property reel · 5 hero shots",
+        intent: hasRealContent ? "For real estate shoots" : "For paid property shoots",
+        output: hasRealContent && realOutput ? realOutput : "30–60s property reel · 5 hero shots",
         useCase: "Real estate / rentals",
         inside,
-        level: "Beginner-friendly · 30–45 min shoot",
+        level: hasRealContent && (planLevels || planTimes)
+          ? [planLevels, planTimes].filter(Boolean).join(" · ")
+          : "Beginner-friendly · 30–45 min shoot",
         bestFor: "Real estate · Property videos · Client-ready sequences"
       };
     }
