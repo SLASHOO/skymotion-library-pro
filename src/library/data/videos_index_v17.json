@@ -1699,7 +1699,7 @@
     "kind": "plan",
     "id": "plan-re-overview",
     "title": "Overview",
-    "description": "8 shots, ~31 s. Sells the property itself: its size, the land and where it sits. Drone only. Wide and close shots alternate, so the viewer always gets both the scale and the details.",
+    "description": "8 shots, ~31 s: the property's size, land and setting, with wide and close shots alternating. Pick the 4–6 that fit the house. Settings: lesson 2 · Edit: lesson 3.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "bd43abc0-addc-46ac-8ab1-ce00b7db358c",
@@ -1742,7 +1742,7 @@
           "fx": [
             "Normal speed"
           ],
-          "why": "Open wide. Before any detail, the viewer has to understand the whole estate and where it sits.",
+          "why": "Location: Open wide. Before any detail, the viewer has to understand the whole estate and where it sits.",
           "how": "High, about 60–80 m, camera tilted about 40–45° down, house in the centre. Right stick gently forward at a slow, even speed (1–2 m/s). Record 10–15 s so you have a clean stretch to pick from.",
           "edit_note": "Normal speed. Hard cut."
         },
@@ -1755,7 +1755,7 @@
           "fx": [
             "Normal speed"
           ],
-          "why": "Jump from the widest shot to the closest one. Starting on a detail and pulling back turns it into the whole front of the house, a small reveal.",
+          "why": "Arrival: Jump from the widest shot to the closest one. Starting on a detail and pulling back turns it into the whole front of the house, a small reveal.",
           "how": "Start 5–10 m from the facade at upper-floor height, camera almost level. Right stick straight back, slow and constant. Don't climb; the reveal comes from distance, not height.",
           "edit_note": "Normal speed. Hard cut."
         },
@@ -1768,7 +1768,7 @@
           "fx": [
             "Normal speed"
           ],
-          "why": "A close, calm detail gives the eye a rest before the fastest shot of the clip.",
+          "why": "Best feature: A close, calm detail gives the eye a rest before the fastest shot of the clip.",
           "how": "Fly close along a balcony or terrace at upper-floor height, camera level. Right stick left or right, slowly. Keep a wall or railing in the foreground: the closer object moving faster is what shows depth.",
           "edit_note": "Normal speed. Hard cut."
         },
@@ -1782,9 +1782,9 @@
             "Speed ramp in the middle",
             "Slow at the end"
           ],
-          "why": "The energy peak in the middle of the clip. The sudden speed wakes the viewer up just before attention drops.",
+          "why": "Size: The energy peak in the middle of the clip. The sudden speed wakes the viewer up just before attention drops.",
           "how": "Tilt the camera about 45° down before the pass and leave the gimbal wheel alone. Right stick forward, left stick gently right: the drone flies over the house in a wide arc at a steady height, about 20–30 m. Fly it smoothly in Normal mode; the speed is added in the edit.",
-          "edit_note": "Speed ramp: fast in the middle with motion blur, slow at the end so the house lands on screen. Shoot 60 fps so the slow part stays smooth."
+          "edit_note": "Speed ramp: fast in the middle with motion blur, slow at the end so the house lands on screen. Shoot 60 fps so the slow part stays smooth. This ramp suits a social cut; for a listing keep the speed even (lesson 3)."
         },
         {
           "n": 5,
@@ -1795,7 +1795,7 @@
           "fx": [
             "Slight slow-down (~1.1×)"
           ],
-          "why": "After the fast shot, a calm wide orbit shows the layout: house, pool, garden and how they fit together.",
+          "why": "Size: After the fast shot, a calm wide orbit shows the layout: house, pool, garden and how they fit together.",
           "how": "High side angle, about 50–70 m, camera about 30–35° down. Right stick sideways and left stick the opposite way at the same time, so the house stays in the centre. Keep the radius and speed constant.",
           "edit_note": "Very slight slow-down (about 1.1×). Hard cut."
         },
@@ -1808,7 +1808,7 @@
           "fx": [
             "Slow-down ~1.3×"
           ],
-          "why": "The top-down view shows the shape and size of the plot in one picture, which no other angle can.",
+          "why": "Size: The top-down view shows the shape and size of the plot in one picture, which no other angle can.",
           "how": "Hover over the middle of the roof, camera straight down (90°). Left stick up, rise straight at a steady speed. Line up the plot edges with the frame for a clean, graphic look.",
           "edit_note": "Slow-down about 1.3× (shoot 60 fps). Hard cut."
         },
@@ -1821,9 +1821,9 @@
           "fx": [
             "Whip with motion blur at the end"
           ],
-          "why": "The quick rise over the entrance builds energy, and the whip carries it straight into the final shot.",
+          "why": "Arrival: The quick rise over the entrance builds energy, and the whip carries it straight into the final shot.",
           "how": "Start low in front of the entrance, camera about 30° down. Left stick up, rising quickly. At the very end, a short sharp turn of the left stick gives a natural whip.",
-          "edit_note": "Normal speed. A whip with motion blur in the last half-second is the transition."
+          "edit_note": "Normal speed. A whip with motion blur in the last half-second is the transition. For a listing, use a plain cut instead (lesson 3)."
         },
         {
           "n": 8,
@@ -1834,7 +1834,7 @@
           "fx": [
             "Fade out with the music"
           ],
-          "why": "End on context: where the house is and what surrounds it. It is the last picture a buyer remembers.",
+          "why": "Close: End on context: where the house is and what surrounds it. It is the last picture a buyer remembers.",
           "how": "From the house, pull back and climb at the same time, camera about 15–20° down, with a slight turn. Keep the house in the lower third of the frame until the end.",
           "edit_note": "Normal speed. Fade out with the music (1 s)."
         }
@@ -1904,7 +1904,7 @@
     "before_fly": [
       "Get the owner's written OK and check the airspace (geo zones, local rules). Do not fly over neighbours' yards or people.",
       "Plan around the sun: mid-morning or late afternoon gives soft shadows and readable shapes. For the top-down shot, the higher sun at midday is fine.",
-      "Camera: 4K at 25 or 30 fps, 60 fps for the shots you will slow down (5 and 6). Shutter twice the frame rate (1/50 or 1/60; 1/120 at 60 fps), so use ND filters in daylight. Shoot D-Log M / 10-bit if you grade.",
+      "Camera (lesson 2): 4K 30 fps, shutter 1/60, ND16 (stronger if still too bright), ISO 100, manual white balance (about 5500 K sun, 6500 K cloud). Use 60 fps and 1/120 only for the shots you slow down (4 and 6). Shoot D-Log M if you grade.",
       "Fly in Cine mode for the slow shots. Use Normal mode only for shot 4."
     ],
     "edit_recipe": "Cut on the beat of the music. Keep the motion going the same way across a cut, so one shot hands over to the next. One speed ramp (shot 4) and one whip (7 into 8); the rest are clean hard cuts. Fade in from black at the start (0.3 s) and out with the music at the end (1 s)."
@@ -1913,7 +1913,7 @@
     "kind": "plan",
     "id": "plan-re-lifestyle",
     "title": "Lifestyle",
-    "description": "8 shots, ~22 s. Sells how it feels to live there: a calm day walk-through of the house and yard, then a hard cut to night with the lit pool, fire pit and facade. Drone shots plus marked slots for interior and ground-camera shots. Works best for premium villas and rentals.",
+    "description": "8 shots, ~22 s: how it feels to live there, a calm day walk-through, then a hard cut to night. Pick the 4–6 that fit the house. Settings: lesson 2 · Edit: lesson 3.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "53bf456a-07ab-413a-8bd8-4de6a77d31da",
@@ -1955,9 +1955,9 @@
           "fx": [
             "Slow motion ~1.6×"
           ],
-          "why": "Start the way a guest arrives: from the street to the gate.",
+          "why": "Arrival: Start the way a guest arrives: from the street to the gate. This plan has no wide location shot; add one if the area sells the house.",
           "how": "Low, about 5–10 m, camera slightly down (10–15°). Right stick forward very slowly.",
-          "edit_note": "Slow motion, about 1.6×. Fade in from black."
+          "edit_note": "Slow motion, about 1.6×. Fade in from black. This clip is a short social cut; for a listing use licensed music and 3–5 s per shot (lesson 3)."
         },
         {
           "n": 2,
@@ -1968,7 +1968,7 @@
           "fx": [
             "Slow motion ~2×"
           ],
-          "why": "A short architectural detail that keeps the calm mood.",
+          "why": "Best feature: A short architectural detail that keeps the calm mood.",
           "how": "At roof height, about 8–12 m, camera level. Slide sideways past the tower with a palm or roof edge close in the foreground.",
           "edit_note": "Slow motion, about 2×. Hard cut."
         },
@@ -1981,7 +1981,7 @@
           "fx": [
             "Slow motion ~2.5×"
           ],
-          "why": "Shows where people live outside: pool, terrace, garden. An interior or ground-camera shot fits right after this one.",
+          "why": "Best feature: Shows where people live outside: pool, terrace, garden. An interior or ground-camera shot fits right after this one.",
           "how": "About 12–15 m over the terrace, camera about 30° down. Pull back slowly.",
           "edit_note": "Slow motion, about 2.5×. Hard cut."
         },
@@ -1995,7 +1995,7 @@
             "Slight slow-down ~1.2×",
             "Cut to night on the music"
           ],
-          "why": "The last day shot is graphic and calm, so the cut to night lands as a twist.",
+          "why": "Best feature: The last day shot is graphic and calm, so the cut to night lands as a twist.",
           "how": "About 25–30 m over the pool, camera straight down (90°). Slow turn with the left stick, sinking slightly.",
           "edit_note": "Slight slow-down, about 1.2×. Hard cut to night on the strongest beat or line of the music."
         },
@@ -2009,7 +2009,7 @@
             "Slow motion ~1.9×",
             "Shadows lifted"
           ],
-          "why": "The first night shot shows the whole house lit up, the reveal of the clip.",
+          "why": "Best feature: The first night shot shows the whole house lit up, the reveal of the clip.",
           "how": "About 30 m, camera about 35° down. A very slow, wide orbit.",
           "edit_note": "Slow motion, about 1.9×. Lift the shadows; keep the lights from clipping."
         },
@@ -2022,7 +2022,7 @@
           "fx": [
             "Slow motion ~2.3×"
           ],
-          "why": "A close, warm moment: the life in the house. A ground-camera close-up of the fire fits here.",
+          "why": "Best feature: A close, warm moment: the life in the house. A ground-camera close-up of the fire fits here.",
           "how": "Lower, about 10–15 m, camera about 40° down. Slow orbit around the fire pit, both chairs in frame.",
           "edit_note": "Slow motion, about 2.3×. Hard cut."
         },
@@ -2035,7 +2035,7 @@
           "fx": [
             "Slow motion ~1.8×"
           ],
-          "why": "Brings back the pool from shot 4, now at night, so the viewer sees the same place in a new light.",
+          "why": "Best feature: Brings back the pool from shot 4, now at night, so the viewer sees the same place in a new light.",
           "how": "About 20 m, camera tilted steeply down (60–70°) over the lit pool. A slow turn.",
           "edit_note": "Slow motion, about 1.8×. Hard cut."
         },
@@ -2049,7 +2049,7 @@
             "Slow motion ~2.6×",
             "Fade out with the music"
           ],
-          "why": "End where the clip started, at the front of the house, now lit. The longest shot lets the viewer stay with it.",
+          "why": "Close: End where the clip started, at the front of the house, now lit. The longest shot lets the viewer stay with it.",
           "how": "From the street side, about 8–12 m, camera about 15° down. A slow orbit across the facade.",
           "edit_note": "Slow motion, about 2.6× (shoot 60 fps or more). Fade out with the music (1 s)."
         }
@@ -2120,8 +2120,8 @@
     "before_fly": [
       "Book two sessions on the same day: the day shots in the afternoon, the night shots 20–40 min after sunset while the sky still has some blue. A fully dark sky looks flat.",
       "Ask the owner to switch on every light: interior, pool, garden, fire pit. Open the curtains.",
-      "Day: 4K at 60 fps for all shots, because the whole plan plays in slow motion. Shutter 1/120 with ND filters.",
-      "Night: 4K at 30 fps, shutter 1/60, ISO as low as the picture allows (try to stay at or below 800). Fly very slowly and smoothly; night footage shows every jerk."
+      "Day: this plan plays in slow motion, so it is the exception to lesson 2: 4K 60 fps, shutter 1/120, ND filter, ISO 100, manual white balance.",
+      "Night: 4K 30 fps, shutter 1/60; raise ISO only as far as the picture needs (try to stay at or below 800). Fly very slowly; night footage shows every jerk."
     ],
     "edit_recipe": "The whole clip is slow, about 1.5–2.5× slower than real time. Day shots first, then one hard cut to night on the strongest moment of the music. Lift the shadows a little in the night shots and keep the lights from clipping. Fade in from black (0.7 s) and out with the music (1 s)."
   },
