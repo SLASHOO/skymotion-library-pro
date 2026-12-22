@@ -1001,7 +1001,6 @@
 #sm-plan-v3-root .spv3InfoLine__tc{ color:rgba(255,255,255,.5); white-space:nowrap; }
 #sm-plan-v3-root .spv3InfoLine__hint{
   flex:0 0 auto;
-  margin-left:auto;
   padding:4px 0;
   border:0;
   background:none;

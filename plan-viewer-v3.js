@@ -728,11 +728,11 @@ const root = document.getElementById("sm-plan-v3-root");
     let fxHtml = fxParts.length
       ? `<div class="spv3Montage__fx">${fxParts.map(escapeHtml).join(" · ")}</div>`
       : "";
-    // Shots with pro notes: just the timecode and "Tap for details" (it opens the card, as does tapping a shot).
+    // Shots with pro notes: only "Tap for details" on the left (it opens the card, as does tapping a shot);
+    // the timecode is shown on the card itself.
     if (activeShot.why) {
       fxHtml = `
         <div class="spv3Montage__fx spv3Montage__fx--info">
-          ${timecode ? `<span class="spv3InfoLine__tc">${escapeHtml(timecode)}</span>` : ""}
           <button class="spv3InfoLine__hint has-notes" type="button" data-spv3-shot="${activeStepIndex + 1}">Tap for details</button>
         </div>
       `;
