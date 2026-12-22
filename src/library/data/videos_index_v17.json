@@ -1821,7 +1821,7 @@
           "fx": [
             "Whip with motion blur at the end"
           ],
-          "why": "Arrival: The quick rise over the entrance builds energy, and the whip carries it straight into the final shot.",
+          "why": "Close: The quick rise over the entrance builds energy, and the whip carries it straight into the final shot.",
           "how": "Start low in front of the entrance, camera about 30° down. Left stick up, rising quickly. At the very end, a short sharp turn of the left stick gives a natural whip.",
           "edit_note": "Normal speed. A whip with motion blur in the last half-second is the transition. For a listing, use a plain cut instead (lesson 3)."
         },
@@ -1913,7 +1913,7 @@
     "kind": "plan",
     "id": "plan-re-lifestyle",
     "title": "Lifestyle",
-    "description": "8 shots, ~22 s: how it feels to live there, a calm day walk-through, then a hard cut to night. Pick the 4–6 that fit the house. Settings: lesson 2 · Edit: lesson 3.",
+    "description": "8 shots, ~22 s: how it feels to live there, a calm day walk-through, then a hard cut to night. Pick the 4–6 that fit the house. Settings: lesson 2, but day shots at 60 fps (slow motion) · Edit: lesson 3.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "53bf456a-07ab-413a-8bd8-4de6a77d31da",
