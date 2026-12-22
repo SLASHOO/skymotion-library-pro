@@ -463,11 +463,22 @@
   // Upgrade UI is parked for now: every "Get Pro" / "Unlock with Pro" entry point
   // calls smOpenProModal, so gating it here makes them all inert (no pricing or
   // plan counts shown to partners yet). Set window.SM_PRO_UPGRADE_UI = true to bring it back.
+  // On for everyone with window.SM_PRO_UPGRADE_UI = true. For testing, ?proui=1 turns it on in this
+  // browser tab only (?proui=0 turns it off again), like ?packs=1 for packs.
+  window.smProUiOn = function(){
+    try {
+      var q = new URLSearchParams(window.location.search).get("proui");
+      if (q === "1") sessionStorage.setItem("sm_proui", "1");
+      if (q === "0") sessionStorage.removeItem("sm_proui");
+      return window.SM_PRO_UPGRADE_UI === true || sessionStorage.getItem("sm_proui") === "1";
+    } catch (_) { return window.SM_PRO_UPGRADE_UI === true; }
+  };
   window.smOpenProModal = function(source){
     window.dispatchEvent(new CustomEvent("sm:upgrade_clicked", { detail: { source: typeof source === "string" ? source : "button" } }));
-    if (window.SM_PRO_UPGRADE_UI === true) open();
+    if (window.smProUiOn()) open();
   };
   window.smCloseProModal = close;
+  window.smShowProModal = open;   // opens without the upgrade-UI switch (Pro members managing billing)
   modal.addEventListener("click", function(e){ if (e.target.closest("[data-sm-pclose]")) close(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("is-open")) close(); });
 })();
@@ -609,7 +620,7 @@
   function act(source, message){
     // Purchases are not wired yet: record the click (analytics) and say so. When the
     // upgrade UI is switched on (SM_PRO_UPGRADE_UI) this hands over to the real flow.
-    if (window.SM_PRO_UPGRADE_UI === true && window.smOpenProModal){ window.smPackModal.close(); window.smOpenProModal(source); return; }
+    if (window.smProUiOn && window.smProUiOn() && window.smOpenProModal){ window.smPackModal.close(); window.smOpenProModal(source); return; }
     if (window.smOpenProModal) window.smOpenProModal(source);
     var n = $("smPkNote"); if (n){ n.textContent = message; n.hidden = false; }
   }
@@ -655,6 +666,39 @@
   // pricing popup, which stays unreachable until SM_PRO_UPGRADE_UI is true.
   var PRO_PRICE_ID = "prc_pro-monthly-eke600xy";
 
+  // Pro bought through CREEM lives on our backend (no Memberstack plan), so we also ask the
+  // backend. The checkout itself is created there too (it ties the payment to this member).
+  var API_BASE = String(window.SM_API_BASE || "https://skymotion-backend.onrender.com").replace(/\/$/, "");
+  var CAN_MANAGE_BILLING = false;   // has a CREEM subscription → can open the billing portal
+  function getMemberToken(){
+    var ms = window.$memberstackDom || window.$memberstack;
+    if (!ms || typeof ms.getMemberCookie !== "function") return Promise.resolve("");
+    return Promise.resolve(ms.getMemberCookie.call(ms)).then(function(r){
+      if (typeof r === "string") return r;
+      if (r && typeof r.data === "string") return r.data;
+      return (r && ((r.data && r.data.token) || r.token)) || "";
+    }).catch(function(){ return ""; });
+  }
+  function billingPost(path){
+    return getMemberToken().then(function(token){
+      if (!token) return { ok:false, status:401, data:null };
+      return fetch(API_BASE + path, { method:"POST", headers:{ Authorization:"Bearer " + token } })
+        .then(function(r){ return r.json().catch(function(){ return null; }).then(function(d){ return { ok:r.ok, status:r.status, data:d }; }); });
+    }).catch(function(){ return { ok:false, status:0, data:null }; });
+  }
+  function checkServerAccess(){
+    return getMemberToken().then(function(token){
+      if (!token) return null;
+      return fetch(API_BASE + "/v1/me/access", { headers:{ Authorization:"Bearer " + token } })
+        .then(function(r){ return r.ok ? r.json() : null; });
+    }).then(function(d){
+      if (!d) return;
+      CAN_MANAGE_BILLING = !!d.can_manage_billing;
+      if (d.is_pro && !IS_PRO){ IS_PRO = true; setTierClass(); processAll(); syncSavedMsg(); syncMovesSavedLock(); }
+      updateProCTA();
+    }).catch(function(){});
+  }
+
   // The library is members-only: anonymous visitors are redirected to the login
   // page (configurable via window.SM_LOGIN_URL). location.replace() so the back
   // button doesn't bounce them straight back into the gated library.
@@ -682,6 +726,9 @@
     // the "need a free account" line only applies to anonymous users;
     // don't clobber a checkout status message once it's shown
     if (note && !note.hasAttribute("data-sm-msg")) note.style.display = IS_AUTHED ? "none" : "";
+    // a member who pays through CREEM manages (or cancels) the subscription from the same button
+    var cta = modal.querySelector(".sm-pbtn--solid");
+    if (cta) cta.textContent = (IS_PRO && CAN_MANAGE_BILLING) ? "Manage subscription" : "Get Pro";
   }
   function setTierClass(){
     scopeEl.classList.toggle("sm-pro", IS_PRO);
@@ -864,6 +911,19 @@
     setTierClass(); processAll(); syncSavedMsg(); syncMovesSavedLock();
     // Lets Clarity split sessions into Free vs Pro (no personal data involved).
     try { if (typeof window.clarity === "function") window.clarity("set", "tier", IS_PRO ? "pro" : "free"); } catch(_) {}
+    // CREEM Pro + billing; then, if we came from "Get Pro" on the home page (?checkout=1), open checkout.
+    checkServerAccess().then(function(){
+      var params = null;
+      try { params = new URLSearchParams(window.location.search); } catch(_) {}
+      if (params && params.get("checkout") === "1" && !IS_PRO && window.smStartProCheckout) window.smStartProCheckout();
+      // back from CREEM (?upgraded=1): the payment webhook can land a few seconds after the redirect
+      if (params && params.get("upgraded") === "1" && !IS_PRO){
+        (function retry(left){
+          if (IS_PRO || left <= 0) return;
+          setTimeout(function(){ checkServerAccess().then(function(){ retry(left - 1); }); }, 2500);
+        })(8);
+      }
+    });
   }
   function checkMember(){
     var ms = window.$memberstackDom || window.$memberstack;
@@ -881,13 +941,14 @@
     else { IS_AUTHED = false; gateAnon(); }   // no Memberstack at all → anonymous → login
   })(40);
 
-  // "Get Pro": Stripe Checkout through Memberstack.
+  // "Get Pro": CREEM checkout created by our backend (it ties the payment to this member).
   //  • anonymous      → follow the <a href="/sign-up"> link (create a free account first)
-  //  • logged-in Free → checkout for the monthly Pro price; Stripe returns to this page
+  //  • logged-in Free → backend checkout → CREEM's page → back to the library with Pro
+  //  • Pro via CREEM  → "Manage subscription" opens CREEM's billing portal (cancel, card)
   (function(){
     var modal = document.getElementById("sm-pro-modal");
     if (!modal) return;
-    var busy = false;   // Memberstack allows one checkout request per 5 seconds
+    var busy = false;
     function say(text){
       var note = modal.querySelector(".sm-pmodal__note");
       if (!note) return;
@@ -895,25 +956,47 @@
       note.style.display = "";
       note.textContent = text;
     }
+    function release(){ setTimeout(function(){ busy = false; }, 3000); }
+    function startCheckout(){
+      if (busy) return;
+      if (IS_PRO){ say("You already have Pro."); return; }   // never charge twice
+      busy = true;
+      say("Opening secure checkout…");
+      billingPost("/v1/billing/checkout").then(function(res){
+        if (res.ok && res.data && res.data.checkout_url){ window.location.href = res.data.checkout_url; return; }
+        if (res.status === 409){ say("You already have Pro."); }
+        else { say("Couldn’t open checkout. Please try again in a few seconds."); }
+        release();
+      });
+    }
+    function openPortal(){
+      if (busy) return;
+      busy = true;
+      say("Opening your subscription…");
+      billingPost("/v1/billing/portal").then(function(res){
+        if (res.ok && res.data && res.data.portal_url){ window.location.href = res.data.portal_url; return; }
+        say("Couldn’t open your subscription. Please try again in a few seconds.");
+        release();
+      });
+    }
+    // used by ?checkout=1 (the home page's "Get Pro" for logged-in members)
+    window.smStartProCheckout = function(){
+      if (window.smShowProModal) window.smShowProModal();
+      startCheckout();
+    };
     modal.addEventListener("click", function(e){
       var cta = e.target.closest && e.target.closest(".sm-pbtn--solid");
       if (!cta) return;
       if (!IS_AUTHED) return;                  // anonymous → let the sign-up link proceed
       e.preventDefault();
-      if (IS_PRO){ say("You already have Pro."); return; }   // never charge twice
-      if (busy) return;
-      var ms = window.$memberstackDom;
-      if (!ms || !ms.purchasePlansWithCheckout){ say("Checkout is unavailable right now. Reload the page and try again."); return; }
-      busy = true;
-      say("Opening secure checkout…");
-      var here = window.location.origin + window.location.pathname;
-      function release(){ setTimeout(function(){ busy = false; }, 5000); }
-      Promise.resolve().then(function(){
-        return ms.purchasePlansWithCheckout({ priceId: window.SM_PRO_PRICE_ID || PRO_PRICE_ID, successUrl: here, cancelUrl: here });
-      }).then(release, function(){
-        say("Couldn’t open checkout. Please try again in a few seconds.");
-        release();
-      });
+      if (IS_PRO && CAN_MANAGE_BILLING){ openPortal(); return; }
+      startCheckout();
+    });
+    // The PRO badge of a CREEM subscriber opens the plans popup, where "Manage subscription" lives.
+    scopeEl.addEventListener("click", function(e){
+      var badge = e.target.closest && e.target.closest(".sm-pro-badge, .sm-pro-tool-badge");
+      if (!badge || !IS_PRO || !CAN_MANAGE_BILLING) return;
+      if (window.smShowProModal) window.smShowProModal();
     });
   })();
 

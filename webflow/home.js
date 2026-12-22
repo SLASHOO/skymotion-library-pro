@@ -243,13 +243,22 @@
     var buy = modal.querySelector('.pmodal__buy');
     var note = modal.querySelector('.pmodal__note');
     var SIGNUP_URL = 'https://skymotion.cloud/sign-up';
-    var CHECKOUT_URL = 'https://skymotion.cloud/pro-library';   // member-buy destination (swap if you add a dedicated checkout)
+    // members buy in the library: ?checkout=1 opens the CREEM checkout there right away
+    var CHECKOUT_URL = 'https://skymotion.cloud/pro-library?checkout=1';
+    // On for everyone with window.SM_PRO_UPGRADE_UI = true; ?proui=1 turns it on in this tab only (testing).
+    function proUiOn(){
+      try {
+        var q = new URLSearchParams(location.search).get('proui');
+        if (q === '1') sessionStorage.setItem('sm_proui', '1');
+        if (q === '0') sessionStorage.removeItem('sm_proui');
+        return window.SM_PRO_UPGRADE_UI === true || sessionStorage.getItem('sm_proui') === '1';
+      } catch(_) { return window.SM_PRO_UPGRADE_UI === true; }
+    }
+    proUiOn();   // remember ?proui=1 for this tab
     function open(){
-      // Upgrade UI is parked for now (no pricing/plan counts shown to partners yet).
-      // Set window.SM_PRO_UPGRADE_UI = true to bring the popup back.
       try { if (typeof window.clarity === 'function') window.clarity('event', 'get_pro_clicked'); } catch(_) {}
       // While the popup is off, the buttons open the pricing page, so none of them is dead.
-      if (window.SM_PRO_UPGRADE_UI !== true) { (window.SM_SHOW_PRICING || function(){ location.href = '/pricing'; })(); return; }
+      if (!proUiOn()) { (window.SM_SHOW_PRICING || function(){ location.href = '/pricing'; })(); return; }
       // must register before buying — guests go to sign-up, members to checkout
       // ('loading' resolves to the guest path until Memberstack confirms a member)
       var auth = nav ? nav.getAttribute('data-auth') : 'guest';
@@ -290,7 +299,20 @@
       var m = (d && d.member) || d || (res && res.member) || null;
       // A real logged-in member has an id; logged-out Memberstack resolves data:null.
       if (!m || !m.id) { setState('guest'); return; }
-      setState(isPro(m) ? 'pro' : 'member');
+      if (isPro(m)) { setState('pro'); return; }
+      setState('member');
+      serverPro();   // Pro bought through CREEM is known only to our backend
+    }
+    function serverPro(){
+      var ms = window.$memberstackDom || window.$memberstack;
+      if (!ms || typeof ms.getMemberCookie !== 'function') return;
+      var api = String(window.SM_API_BASE || 'https://skymotion-backend.onrender.com').replace(/\/$/, '');
+      Promise.resolve(ms.getMemberCookie.call(ms)).then(function(r){
+        var token = typeof r === 'string' ? r : (r && typeof r.data === 'string') ? r.data : ((r && ((r.data && r.data.token) || r.token)) || '');
+        if (!token) return null;
+        return fetch(api + '/v1/me/access', { headers: { Authorization: 'Bearer ' + token } })
+          .then(function(res){ return res.ok ? res.json() : null; });
+      }).then(function(d){ if (d && d.is_pro) setState('pro'); }).catch(function(){});
     }
     function check(){
       var ms = window.$memberstackDom || window.$memberstack;
