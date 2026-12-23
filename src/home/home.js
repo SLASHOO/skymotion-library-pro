@@ -188,7 +188,7 @@
     var steps = [
       { sel:'.fchips', selM:'.fchips', title:"Set your conditions", text:"Tell SkyMotion where you're flying, what surrounds you, and how comfortable you feel in the air." },
       { sel:'.asst__h span', selM:'.lib__mfilters', title:"See what fits", text:"SkyMotion brings forward moves and plans matched to your location and conditions." },
-      { sel:'.mtile:not(.mtile--plan)', selM:'.mtile:not(.mtile--plan)', title:"Preview the move", text:"See the shot, difficulty level, and estimated flight time before you decide to fly it." },
+      { sel:'.mtile:not(.mtile--plan)', selM:'.mtile:not(.mtile--plan)', title:"Preview the move", text:"See the shot in motion and its difficulty before you decide to fly it." },
       { sel:'.mtile--plan', selM:'.mtile--plan', title:"Explore complete plans", text:"Plans combine several moves into a shooting sequence you can follow, adapt, and make your own." },
       { sel:'.mgrid', selM:'.mgrid', title:"Move or Plan?", text:"Choose a Move when one shot sparks an idea. Choose a Plan when you want a complete sequence." }
     ];
