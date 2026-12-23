@@ -245,14 +245,17 @@
     var SIGNUP_URL = 'https://skymotion.cloud/sign-up';
     // members buy in the library: ?checkout=1 opens the CREEM checkout there right away
     var CHECKOUT_URL = 'https://skymotion.cloud/pro-library?checkout=1';
-    // On for everyone with window.SM_PRO_UPGRADE_UI = true; ?proui=1 turns it on in this tab only (testing).
+    // On for everyone (launched 23 Dec 2026). window.SM_PRO_UPGRADE_UI = false switches it off;
+    // ?proui=0 / ?proui=1 turn it off / on in this tab only.
     function proUiOn(){
       try {
         var q = new URLSearchParams(location.search).get('proui');
-        if (q === '1') sessionStorage.setItem('sm_proui', '1');
-        if (q === '0') sessionStorage.removeItem('sm_proui');
-        return window.SM_PRO_UPGRADE_UI === true || sessionStorage.getItem('sm_proui') === '1';
-      } catch(_) { return window.SM_PRO_UPGRADE_UI === true; }
+        if (q === '1' || q === '0') sessionStorage.setItem('sm_proui', q);
+        var tab = sessionStorage.getItem('sm_proui');
+        if (tab === '0') return false;
+        if (tab === '1') return true;
+      } catch(_) {}
+      return window.SM_PRO_UPGRADE_UI !== false;
     }
     proUiOn();   // remember ?proui=1 for this tab
     function open(){

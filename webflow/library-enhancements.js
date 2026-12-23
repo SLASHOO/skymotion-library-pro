@@ -463,15 +463,17 @@
   // Upgrade UI is parked for now: every "Get Pro" / "Unlock with Pro" entry point
   // calls smOpenProModal, so gating it here makes them all inert (no pricing or
   // plan counts shown to partners yet). Set window.SM_PRO_UPGRADE_UI = true to bring it back.
-  // On for everyone with window.SM_PRO_UPGRADE_UI = true. For testing, ?proui=1 turns it on in this
-  // browser tab only (?proui=0 turns it off again), like ?packs=1 for packs.
+  // On for everyone (launched 23 Dec 2026). window.SM_PRO_UPGRADE_UI = false switches it off;
+  // ?proui=0 / ?proui=1 turn it off / on in this browser tab only.
   window.smProUiOn = function(){
     try {
       var q = new URLSearchParams(window.location.search).get("proui");
-      if (q === "1") sessionStorage.setItem("sm_proui", "1");
-      if (q === "0") sessionStorage.removeItem("sm_proui");
-      return window.SM_PRO_UPGRADE_UI === true || sessionStorage.getItem("sm_proui") === "1";
-    } catch (_) { return window.SM_PRO_UPGRADE_UI === true; }
+      if (q === "1" || q === "0") sessionStorage.setItem("sm_proui", q);
+      var tab = sessionStorage.getItem("sm_proui");
+      if (tab === "0") return false;
+      if (tab === "1") return true;
+    } catch (_) {}
+    return window.SM_PRO_UPGRADE_UI !== false;
   };
   window.smOpenProModal = function(source){
     window.dispatchEvent(new CustomEvent("sm:upgrade_clicked", { detail: { source: typeof source === "string" ? source : "button" } }));
