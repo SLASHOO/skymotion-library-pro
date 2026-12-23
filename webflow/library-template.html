@@ -751,6 +751,7 @@
       <a class="sm-pbtn sm-pbtn--solid" href="https://skymotion.cloud/sign-up">Get Pro</a>
       <p class="sm-pmodal__note">You'll need a free account to buy Pro.</p>
     </div>
+    <p class="sm-pmodal__help">Questions or billing help? <a href="mailto:skymotion.support@gmail.com">skymotion.support@gmail.com</a></p>
   </div>
 </div>
 <style>
@@ -787,6 +788,8 @@
 #sm-pro-modal .sm-pbtn--line{ background:transparent; border-color:var(--line); color:var(--ink); }
 #sm-pro-modal .sm-pbtn--line:hover{ border-color:rgba(255,255,255,.3); }
 #sm-pro-modal .sm-pmodal__note{ margin:9px 0 0; text-align:center; font-size:11px; color:var(--faint); }
+#sm-pro-modal .sm-pmodal__help{ grid-column:1 / -1; margin:2px 0 0; text-align:center; font-size:12px; color:var(--muted); }
+#sm-pro-modal .sm-pmodal__help a{ color:var(--ink); text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
 @keyframes smPmIn{ from{ opacity:0; transform:translateY(16px) scale(.98); } to{ opacity:1; transform:none; } }
 @media (max-width:760px){ #sm-pro-modal .sm-pplans{ grid-template-columns:1fr; max-width:420px; } #sm-pro-modal .sm-pplan{ padding:22px; } }
 @media (max-width:520px){ #sm-pro-modal{ padding:54px 16px 28px; } #sm-pro-modal .sm-pmodal__x{ top:14px; right:16px; } }
