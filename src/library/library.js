@@ -223,6 +223,8 @@
 
   function normalizeFilterValue(stepKey, label) {
     if (!label) return "";
+    // A very safe place does not limit the moves at all.
+    if (stepKey === "risk" && label === "Very safe") return "";
 
     const map = {
       env: {
@@ -235,11 +237,12 @@
         "Open area": "open",
         "Tight space": "tight_space"
       },
+      // Item tag `calm` = a calm, low-risk move; `some_risks` = a move that carries risk.
+      // A risky place keeps only calm moves; a very safe place keeps everything (see above the map).
       risk: {
-        "Very safe": "calm",
-        "Some risks": "some_risks",
-        "Wind / difficult conditions": "some_risks",
-        "Crowded / limited control": "some_risks",
+        "Some risks": "calm",
+        "Wind / difficult conditions": "calm",
+        "Crowded / limited control": "calm",
         "Safe & calm": "calm",
         "No aggressive moves": "no_aggressive_moves"
       },
@@ -1073,8 +1076,9 @@
   }
 
   // Any combination of answers is allowed. When nothing matches every tag, drop
-  // the least important tags one at a time (mood, then safety, then subject, then
-  // place) and show the closest matches instead of a dead end.
+  // the least important tags one at a time (mood, then subject, then place) and
+  // show the closest matches instead of a dead end. Safety is never dropped: a
+  // risky place must not get risky moves as "closest matches".
   let filterRelaxed = false;
 
   function getFilteredItems(nextState = state) {
@@ -1085,10 +1089,10 @@
     if (strict.length || !allItems.length) return strict;
 
     const selected = getFilterSelected(nextState);
-    const dropOrder = ["mood", "risk", "subject", "env"];
+    const dropOrder = ["mood", "subject", "env"];
     for (let drop = 1; drop <= dropOrder.length; drop++) {
       const dropped = dropOrder.slice(0, drop);
-      const relaxed = allItems.filter((item) => dropOrder.every((key) => (
+      const relaxed = allItems.filter((item) => hasMatch(item.risk, selected.risk) && dropOrder.every((key) => (
         dropped.includes(key) || hasMatch(item[key], selected[key])
       )));
       if (relaxed.length) {
