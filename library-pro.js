@@ -1037,7 +1037,7 @@
   let allItems = [];
   let packCatalog = [];   // creator packs from the catalog (kind:"pack", with their lessons) — not moves/plans
   // Plans/moves that belong to a pack (catalog field `pack`). They join the library only while packs are
-  // visible (?packs=1), so nobody else sees them in Plans/Moves.
+  // visible (default; ?packs=0 hides them in a tab).
   let packOnlyItems = [];
   let filtered = [];
   let visibleCount = 12;
@@ -2383,17 +2383,15 @@
   // pulling it — flip back to false once it's ready to open normally.
   const PRO_PACK_COMING_SOON = false;
 
-  // Temporary: creator packs are hidden while a payment provider reviews the site.
-  // ?packs=1 shows them again in this browser tab, ?packs=0 hides them.
-  // To bring packs back for everyone, set this to true.
+  // Creator packs are visible to everyone (opened 23 Dec 2026).
+  // ?packs=0 hides them in this browser tab, ?packs=1 shows them again.
   const PRO_PACKS_VISIBLE = (() => {
     try {
       const q = new URLSearchParams(window.location.search).get("packs");
-      if (q === "1") sessionStorage.setItem("sm_packs", "1");
-      if (q === "0") sessionStorage.removeItem("sm_packs");
-      return sessionStorage.getItem("sm_packs") === "1";
+      if (q === "1" || q === "0") sessionStorage.setItem("sm_packs", q);
+      return sessionStorage.getItem("sm_packs") !== "0";
     } catch (_) {
-      return false;
+      return true;
     }
   })();
 
