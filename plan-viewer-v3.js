@@ -55,14 +55,6 @@ const root = document.getElementById("sm-plan-v3-root");
     return "";
   }
 
-  function toNumberSafe(...values) {
-    for (const value of values) {
-      const n = Number(value);
-      if (Number.isFinite(n)) return n;
-    }
-    return 0;
-  }
-
   function pickThumb(...candidates) {
     for (const item of candidates) {
       const url = normalizeUrl(item);
@@ -365,21 +357,6 @@ const root = document.getElementById("sm-plan-v3-root");
     return map[key] || raw;
   }
 
-  function getStepDuration(step = {}, edit = {}, move = {}) {
-    return toNumberSafe(
-      step?.duration_s,
-      step?.duration,
-      step?.durationSec,
-      step?.seconds,
-      edit?.dur_s,
-      edit?.duration_s,
-      edit?.duration,
-      move?.duration_s,
-      move?.duration,
-      move?.seconds
-    );
-  }
-
   function getStepTransition(step = {}, edit = {}, move = {}) {
     return normalizeTransitionName(
       firstFilled(
@@ -631,7 +608,9 @@ const root = document.getElementById("sm-plan-v3-root");
         ref,
         title: getStepTitle(step, edit, move, index),
         shortName: getStepShortName(step, edit, move, index),
-        dur: getStepDuration(step, edit, move),
+        // Only the real edit length of the shot (edit.dur_s). Without it no seconds are shown:
+        // the move's own video length (~30 s lesson) is not how long the shot runs in the cut.
+        dur: Number(edit?.dur_s) > 0 ? Number(edit.dur_s) : 0,
         tip: getStepTip(step, edit, move),
         note: getStepNote(step, edit, move),
         transition: getStepTransition(step, edit, move),
