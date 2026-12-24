@@ -796,7 +796,7 @@
           "n": 3,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
           "tip": "Climb gently while circling to open up the view.",
-          "transition": "Cross dissolve"
+          "transition": "Hard cut"
         },
         {
           "n": 4,
@@ -808,7 +808,7 @@
           "n": 5,
           "type": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
           "tip": "Finish high to reveal the full beach and coastline.",
-          "transition": "Fade out"
+          "transition": "Hard cut"
         }
       ]
     },
@@ -832,7 +832,7 @@
         "title": "Orbit Reveal",
         "shot_ref": 3,
         "move_ref": "1a70b0ed-562b-411d-95de-a1bc6f931124",
-        "transition": "Cross dissolve"
+        "transition": "Hard cut"
       },
       {
         "id": "plan-01-beach_s4",
@@ -846,7 +846,7 @@
         "title": "Rise Reveal",
         "shot_ref": 5,
         "move_ref": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
-        "transition": "Fade out"
+        "transition": "Hard cut"
       }
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-01-beach.jpg"
@@ -911,7 +911,7 @@
           "n": 4,
           "type": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
           "tip": "Circle in and intercept the tower's silhouette.",
-          "transition": "Cross dissolve"
+          "transition": "Hard cut"
         },
         {
           "n": 5,
@@ -923,9 +923,10 @@
           "n": 6,
           "type": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
           "tip": "Spin slowly overhead to show the street grid below.",
-          "transition": "Fade out"
+          "transition": "Hard cut"
         }
-      ]
+      ],
+      "end_transition": "Fade out"
     },
     "steps": [
       {
@@ -954,7 +955,7 @@
         "title": "Orbit Interception",
         "shot_ref": 4,
         "move_ref": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
-        "transition": "Cross dissolve"
+        "transition": "Hard cut"
       },
       {
         "id": "plan-02-buildings_s5",
@@ -968,7 +969,7 @@
         "title": "Top-Down Spin",
         "shot_ref": 6,
         "move_ref": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
-        "transition": "Fade out"
+        "transition": "Hard cut"
       }
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-02-buildings.jpg"
@@ -1021,7 +1022,7 @@
           "n": 2,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
           "tip": "Circle while climbing to open up the cove.",
-          "transition": "Cross dissolve"
+          "transition": "Hard cut"
         },
         {
           "n": 3,
@@ -1039,7 +1040,7 @@
           "n": 5,
           "type": "b829b977-0aaf-487c-b0bd-c8da93e34ac0",
           "tip": "Combine a pull-back and rise for the biggest reveal last.",
-          "transition": "Fade out"
+          "transition": "Hard cut"
         }
       ]
     },
@@ -1056,7 +1057,7 @@
         "title": "Orbit Reveal",
         "shot_ref": 2,
         "move_ref": "1a70b0ed-562b-411d-95de-a1bc6f931124",
-        "transition": "Cross dissolve"
+        "transition": "Hard cut"
       },
       {
         "id": "plan-03-coastline_s3",
@@ -1077,7 +1078,7 @@
         "title": "Grand Reveal",
         "shot_ref": 5,
         "move_ref": "b829b977-0aaf-487c-b0bd-c8da93e34ac0",
-        "transition": "Fade out"
+        "transition": "Hard cut"
       }
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-03-coastline.jpg"
@@ -1124,33 +1125,39 @@
           "n": 1,
           "type": "42965478-7572-4e4b-a804-47abbe3ec2ac",
           "tip": "Bank into a wide arc circling the island.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.75
         },
         {
           "n": 2,
           "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
           "tip": "Hold a tight, steady orbit around the island's peak.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 2.0
         },
         {
           "n": 3,
           "type": "641f3c71-dab5-4add-b46c-e43791d436b7",
           "tip": "Cross the frame on a clean 45° approach.",
-          "transition": "Cross dissolve"
+          "transition": "Hard cut",
+          "dur_s": 2.24
         },
         {
           "n": 4,
           "type": "b0a8a766-4b67-46c5-b1ce-3ec7d61ed651",
           "tip": "Retreat and climb together for the classic dronie pull.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 2.0
         },
         {
           "n": 5,
           "type": "3717c15d-1a24-4682-b07f-c48df9b60c8c",
           "tip": "Widen out gradually to show the open water around the island.",
-          "transition": "Fade out"
+          "transition": "Hard cut",
+          "dur_s": 3.68
         }
-      ]
+      ],
+      "end_transition": "Fade out"
     },
     "steps": [
       {
@@ -1172,7 +1179,7 @@
         "title": "Diagonal Forward",
         "shot_ref": 3,
         "move_ref": "641f3c71-dab5-4add-b46c-e43791d436b7",
-        "transition": "Cross dissolve"
+        "transition": "Hard cut"
       },
       {
         "id": "plan-04-ocean-island_s4",
@@ -1186,7 +1193,7 @@
         "title": "Expanding Reveal",
         "shot_ref": 5,
         "move_ref": "3717c15d-1a24-4682-b07f-c48df9b60c8c",
-        "transition": "Fade out"
+        "transition": "Hard cut"
       }
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-04-ocean-island.jpg"
@@ -1504,33 +1511,39 @@
           "n": 1,
           "type": "19b42f22-d578-4eb8-a78f-d20925f05c8d",
           "tip": "Stay low and level for a fast pass over the water.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.89
         },
         {
           "n": 2,
           "type": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
           "tip": "Circle in fast toward the subject on the water.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.6
         },
         {
           "n": 3,
           "type": "af55dc68-fa4c-435e-a720-15264468dccf",
           "tip": "Pull back and rise to reveal the wider scene.",
-          "transition": "Cross dissolve"
+          "transition": "Hard cut",
+          "dur_s": 1.76
         },
         {
           "n": 4,
           "type": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
           "tip": "Retreat smoothly to show the water at scale.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.77
         },
         {
           "n": 5,
           "type": "b0ecde71-ee9e-4d42-8da1-1f4f99185800",
           "tip": "Retreat while panning to keep the action framed.",
-          "transition": "Fade out"
+          "transition": "Hard cut",
+          "dur_s": 1.01
         }
-      ]
+      ],
+      "end_transition": "Fade out"
     },
     "steps": [
       {
@@ -1552,7 +1565,7 @@
         "title": "Scene Reveal",
         "shot_ref": 3,
         "move_ref": "af55dc68-fa4c-435e-a720-15264468dccf",
-        "transition": "Cross dissolve"
+        "transition": "Hard cut"
       },
       {
         "id": "plan-07-water_s4",
@@ -1566,7 +1579,7 @@
         "title": "Backward Interception",
         "shot_ref": 5,
         "move_ref": "b0ecde71-ee9e-4d42-8da1-1f4f99185800",
-        "transition": "Fade out"
+        "transition": "Hard cut"
       }
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-07-water.jpg"
@@ -1614,39 +1627,46 @@
           "n": 1,
           "type": "9422f296-8423-4174-91da-7517264c0bf9",
           "tip": "Start at the waterline, then tilt up to the skyline.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 2.09
         },
         {
           "n": 2,
           "type": "c04a5925-cc6f-4a79-94c3-73608f8866c5",
           "tip": "Orbit down toward the waterfront buildings.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.6
         },
         {
           "n": 3,
           "type": "dd397232-53ef-4b00-ad5a-effc5573579d",
           "tip": "Descend to bring the docks and marina into frame.",
-          "transition": "Cross dissolve"
+          "transition": "Hard cut",
+          "dur_s": 1.63
         },
         {
           "n": 4,
           "type": "af55dc68-fa4c-435e-a720-15264468dccf",
           "tip": "Pull back and rise to reveal the harbor.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.63
         },
         {
           "n": 5,
           "type": "8373f196-c133-4fe1-bf06-f6623c85d89a",
           "tip": "Pan along the waterfront at a steady pace.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.64
         },
         {
           "n": 6,
           "type": "a3c2c7dc-943f-467a-a161-7312e8cda3e6",
           "tip": "Finish with a fast vertical climb over the water and skyline.",
-          "transition": "Fade out"
+          "transition": "Hard cut",
+          "dur_s": 1.58
         }
-      ]
+      ],
+      "end_transition": "Fade out"
     },
     "steps": [
       {
@@ -1668,7 +1688,7 @@
         "title": "Descending Reveal",
         "shot_ref": 3,
         "move_ref": "dd397232-53ef-4b00-ad5a-effc5573579d",
-        "transition": "Cross dissolve"
+        "transition": "Hard cut"
       },
       {
         "id": "plan-08-waterfront-city_s4",
@@ -1689,7 +1709,7 @@
         "title": "Rocket Rise",
         "shot_ref": 6,
         "move_ref": "a3c2c7dc-943f-467a-a161-7312e8cda3e6",
-        "transition": "Fade out"
+        "transition": "Hard cut"
       }
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/plan-08-waterfront-city.jpg",
