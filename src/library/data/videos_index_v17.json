@@ -940,37 +940,45 @@
           "n": 1,
           "type": "c04a5925-cc6f-4a79-94c3-73608f8866c5",
           "tip": "Orbit while gradually losing altitude past the facade.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 2.49
         },
         {
           "n": 2,
           "type": "27f5a261-fe33-4139-8ff0-471eab196f5a",
           "tip": "Fly backward while slowly zooming in for a dramatic pull.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.7
         },
         {
           "n": 3,
-          "type": "42965478-7572-4e4b-a804-47abbe3ec2ac",
-          "tip": "Sweep a wide arc past the skyline at a steady bank.",
-          "transition": "Hard cut"
+          "type": "c04a5925-cc6f-4a79-94c3-73608f8866c5",
+          "tip": "Orbit down past the old town; the cut joins two locations.",
+          "transition": "Hard cut",
+          "dur_s": 4.13,
+          "repeat": 2
         },
         {
           "n": 4,
-          "type": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
-          "tip": "Circle in and intercept the tower's silhouette.",
-          "transition": "Hard cut"
+          "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+          "tip": "Keep a steady radius circling the town from above.",
+          "transition": "Hard cut",
+          "dur_s": 2.43
         },
         {
           "n": 5,
           "type": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
           "tip": "Climb straight up to reveal the full skyline.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.7
         },
         {
           "n": 6,
-          "type": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
-          "tip": "Spin slowly overhead to show the street grid below.",
-          "transition": "Hard cut"
+          "type": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
+          "tip": "Circle in and intercept the lighthouse; the cut joins two locations.",
+          "transition": "Hard cut",
+          "dur_s": 3.58,
+          "repeat": 2
         }
       ],
       "end_transition": "Fade out"
@@ -992,16 +1000,16 @@
       },
       {
         "id": "plan-02-buildings_s3",
-        "title": "C-17 Arc Flyby",
+        "title": "Descending Orbit",
         "shot_ref": 3,
-        "move_ref": "42965478-7572-4e4b-a804-47abbe3ec2ac",
+        "move_ref": "c04a5925-cc6f-4a79-94c3-73608f8866c5",
         "transition": "Hard cut"
       },
       {
         "id": "plan-02-buildings_s4",
-        "title": "Orbit Interception",
+        "title": "Basic Orbit",
         "shot_ref": 4,
-        "move_ref": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
+        "move_ref": "3ef4c328-4d86-4c46-90df-761287edd7cc",
         "transition": "Hard cut"
       },
       {
@@ -1013,9 +1021,9 @@
       },
       {
         "id": "plan-02-buildings_s6",
-        "title": "Top-Down Spin",
+        "title": "Orbit Interception",
         "shot_ref": 6,
-        "move_ref": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
+        "move_ref": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
         "transition": "Hard cut"
       }
     ],
