@@ -1580,21 +1580,32 @@
           "type": "19b42f22-d578-4eb8-a78f-d20925f05c8d",
           "tip": "Stay low and level for a fast pass over the water.",
           "transition": "Hard cut",
-          "dur_s": 1.89
+          "dur_s": 1.89,
+          "fx": [
+            "Drone speed matched to the camera turn in shot 2"
+          ]
         },
         {
           "n": 2,
           "type": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
           "tip": "Circle in fast toward the subject on the water.",
           "transition": "Hard cut",
-          "dur_s": 1.6
+          "dur_s": 1.6,
+          "fx": [
+            "Camera turn matched to the speed of shot 1",
+            "The edit speeds up into shot 3"
+          ]
         },
         {
           "n": 3,
           "type": "af55dc68-fa4c-435e-a720-15264468dccf",
           "tip": "Pull back and tilt the camera up to reveal the wider scene.",
           "transition": "Hard cut",
-          "dur_s": 1.76
+          "dur_s": 1.76,
+          "fx": [
+            "Starts with a fast rush backward: the reverse of a dive",
+            "Then slows down to blend into shot 4"
+          ]
         },
         {
           "n": 4,
