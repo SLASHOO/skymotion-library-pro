@@ -1308,7 +1308,7 @@
           "type": "9422f296-8423-4174-91da-7517264c0bf9",
           "tip": "Hold low, then tilt up to reveal the vista.",
           "transition": "Hard cut",
-          "dur_s": 2.13,
+          "dur_s": 2.19,
           "fx": [
             "Slow tilt up at first, then the edit speeds the tilt up",
             "As the camera levels, the drone rushes forward into shot 2"
@@ -1319,7 +1319,7 @@
           "type": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
           "tip": "Push forward fast, dropping in a gentle arc from the right, camera level.",
           "transition": "Hard cut",
-          "dur_s": 2.07,
+          "dur_s": 2.06,
           "fx": [
             "A fast forward push that drops in a slight arc from the right",
             "Slows down at the end"
@@ -1330,24 +1330,24 @@
           "type": "641f3c71-dab5-4add-b46c-e43791d436b7",
           "tip": "Cut across the landscape on a clean diagonal.",
           "transition": "Hard cut",
-          "dur_s": 2.37,
-          "repeat": 2
+          "dur_s": 0.67
         },
         {
           "n": 4,
           "type": "dd397232-53ef-4b00-ad5a-effc5573579d",
-          "tip": "Descend smoothly to bring the foreground into frame.",
+          "tip": "Descend on a diagonal from height, camera facing forward.",
           "transition": "Hard cut",
-          "dur_s": 1.87
+          "dur_s": 3.6,
+          "repeat": 2
         },
         {
           "n": 5,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
           "tip": "Circle, then tilt the camera up for a wide, open feel.",
           "transition": "Hard cut",
-          "dur_s": 3.8,
+          "dur_s": 3.73,
           "fx": [
-            "Slow-mo mid-shot on the ocean spray"
+            "Slow motion"
           ]
         },
         {
