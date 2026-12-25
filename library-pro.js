@@ -4362,6 +4362,9 @@
     if (closeBtn) closeBtn.addEventListener("click", onClose);
     if (prevBtn && onPrev) prevBtn.addEventListener("click", onPrev);
     if (nextBtn && onNext) nextBtn.addEventListener("click", onNext);
+    // No previous/next video (first or last shot of a plan, first/last lesson): the button can't be pressed.
+    if (prevBtn) prevBtn.disabled = !onPrev;
+    if (nextBtn) nextBtn.disabled = !onNext;
 
     if (playPauseBtn) {
       playPauseBtn.addEventListener("click", () => {
@@ -4670,11 +4673,49 @@
     }
   };
 
+  // A move opened from a plan: Prev/Next go to the plan's previous/next shot (moves the plan
+  // can't play are skipped), and the plan reopens on the shot that was last watched.
+  async function openPlanMove(planMoves, stepIndex) {
+    const video = planMoves[stepIndex];
+    if (!video || !hasPlayableVideo(video)) return;
+    returnToPlanAfterClose = true;
+    window.dispatchEvent(new CustomEvent("sm:plan-player-step", { detail: { stepIndex } }));
+
+    emit("sm:move_opened", {
+      item_id: getVideoId(video),
+      item_type: "move",
+      title: video?.title || "",
+      cover: pickThumb(video?.thumb),
+      meta: [video?.duration || formatSeconds(video?.duration_s), getMoveDifficulty(video)].filter(Boolean).join(" · ")
+    });
+
+    const findStep = (dir) => {
+      for (let i = stepIndex + dir; i >= 0 && i < planMoves.length; i += dir) {
+        if (planMoves[i] && hasPlayableVideo(planMoves[i])) return i;
+      }
+      return -1;
+    };
+    const prev = findStep(-1);
+    const next = findStep(1);
+    await mountVideoPlayer(video, {
+      onPrev: prev >= 0 ? () => openPlanMove(planMoves, prev) : null,
+      onNext: next >= 0 ? () => openPlanMove(planMoves, next) : null
+    });
+  }
+
   window.addEventListener("sm:open-move-player", (e) => {
     returnToPlanAfterClose = true;
 
     const move = e.detail?.move;
     if (!move || !hasPlayableVideo(move)) return;
+
+    const planMoves = Array.isArray(e.detail?.planMoves) ? e.detail.planMoves : null;
+    const planStepIndex = Number(e.detail?.planStepIndex);
+    if (planMoves && Number.isFinite(planStepIndex) && planMoves[planStepIndex]
+        && String(getVideoId(planMoves[planStepIndex])) === String(getVideoId(move))) {
+      openPlanMove(planMoves, planStepIndex);
+      return;
+    }
 
     const idx = filtered.findIndex((x) => !isPlan(x) && String(getVideoId(x)) === String(getVideoId(move)));
 

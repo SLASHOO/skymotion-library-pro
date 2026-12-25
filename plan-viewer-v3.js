@@ -937,9 +937,15 @@ const root = document.getElementById("sm-plan-v3-root");
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
 
+    // The plan's own moves in shot order: Prev/Next in the player walk through this plan,
+    // not through the library list.
+    const planSteps = Array.isArray(currentPlan?.steps) ? currentPlan.steps : [];
+    const planMoves = planSteps.map((step) => getMoveByRef(currentAllItems, getStepMoveRef(step)) || null);
+    const planStepIndex = Math.max(0, activeSlide - 1);
+
     setTimeout(() => {
       window.dispatchEvent(new CustomEvent("sm:open-move-player", {
-        detail: { move: payload }
+        detail: { move: payload, planMoves, planStepIndex }
       }));
     }, 20);
   }
@@ -1216,6 +1222,12 @@ const root = document.getElementById("sm-plan-v3-root");
     if (!detail.plan) return;
     openPlan(detail.plan, detail.allItems || []);
     e.preventDefault();   // tells library.js the plan is open, so it skips its direct fallback
+  });
+
+  // Prev/Next in the player moved to another shot of the plan: come back to that shot on close.
+  window.addEventListener("sm:plan-player-step", (e) => {
+    const i = Number(e.detail?.stepIndex);
+    if (suspendedPlanState && Number.isFinite(i)) suspendedPlanState.activeSlide = i + 1;
   });
 
   window.addEventListener("sm:reopen-plan-after-player", () => {

@@ -773,7 +773,7 @@
     "kind": "plan",
     "id": "plan-01-beach",
     "title": "Beach",
-    "description": "5 shots. A relaxed beach sequence — an orbit on the sand, a rising reveal, and a glide along the shoreline.",
+    "description": "6 shots. A relaxed beach sequence — an orbit on the sand, a rising reveal, an arc over the bay, and a glide along the shoreline.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "6333c9ab-b7cf-4a3d-b209-2040b2186792",
@@ -783,7 +783,7 @@
     "meta": {
       "shoot_time_min": 16,
       "difficulty": "Intermediate",
-      "shots_count": 5
+      "shots_count": 6
     },
     "env": [
       "open",
@@ -812,31 +812,43 @@
           "n": 1,
           "type": "af55dc68-fa4c-435e-a720-15264468dccf",
           "tip": "Rise slowly as you pull back to reveal the shoreline.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.92
         },
         {
           "n": 2,
           "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
           "tip": "Keep a steady radius circling the subject.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.83
         },
         {
           "n": 3,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
           "tip": "Climb gently while circling to open up the view.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.94
         },
         {
           "n": 4,
-          "type": "aa2dd048-de17-430d-ad5e-81924f3d723e",
-          "tip": "Glide sideways at a constant speed along the shoreline.",
-          "transition": "Hard cut"
+          "type": "42965478-7572-4e4b-a804-47abbe3ec2ac",
+          "tip": "Bank through a wide arc past the bay at a steady speed.",
+          "transition": "Hard cut",
+          "dur_s": 1.66
         },
         {
           "n": 5,
+          "type": "aa2dd048-de17-430d-ad5e-81924f3d723e",
+          "tip": "Glide sideways at a constant speed along the shoreline.",
+          "transition": "Hard cut",
+          "dur_s": 1.7
+        },
+        {
+          "n": 6,
           "type": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
           "tip": "Finish high to reveal the full beach and coastline.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 2.92
         }
       ]
     },
@@ -864,15 +876,22 @@
       },
       {
         "id": "plan-01-beach_s4",
-        "title": "Sideways Parallax",
+        "title": "C-17 Arc Flyby",
         "shot_ref": 4,
-        "move_ref": "aa2dd048-de17-430d-ad5e-81924f3d723e",
+        "move_ref": "42965478-7572-4e4b-a804-47abbe3ec2ac",
         "transition": "Hard cut"
       },
       {
         "id": "plan-01-beach_s5",
-        "title": "Rise Reveal",
+        "title": "Sideways Parallax",
         "shot_ref": 5,
+        "move_ref": "aa2dd048-de17-430d-ad5e-81924f3d723e",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-01-beach_s6",
+        "title": "Rise Reveal",
+        "shot_ref": 6,
         "move_ref": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
         "transition": "Hard cut"
       }
