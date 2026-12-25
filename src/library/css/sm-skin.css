@@ -2493,3 +2493,24 @@ html body.sm-pack-detail-open{ overflow-x:clip !important; }
 #sm-library-scope .sm-pro-pack-row__body p strong{
   color:rgba(255,255,255,.72) !important;
 }
+#sm-library-scope .sm-pro-desktop-home .sm-pro-pack-card--home-promo-real-estate .sm-pro-pack-img,
+#sm-library-scope .sm-pro-desktop-home .sm-pro-pack-card--home-promo-real-estate:hover .sm-pro-pack-img,
+#sm-library-scope .sm-pro-desktop-home .sm-pro-pack-card .sm-pro-pack-img{
+  filter:saturate(1.05) contrast(1.02) brightness(1) !important;
+}
+#sm-library-scope .sm-pro-desktop-home .sm-pro-pack-card--home-promo-real-estate .sm-pro-pack-shade,
+#sm-library-scope .sm-pro-desktop-home .sm-pro-pack-card .sm-pro-pack-shade{
+  background:none !important;
+}
+#sm-library-scope .sm-pro-pack-card .sm-pro-pack-content p{
+  color:rgba(255,255,255,.72) !important;
+}
+#sm-library-scope .sm-pro-packs-screen .sm-pro-pack-row__media img,
+#sm-library-scope .sm-pro-packs-screen .sm-pro-pack-row:hover .sm-pro-pack-row__media img,
+#sm-library-scope .sm-pro-saved-pack-list .sm-pro-pack-row__media img{
+  filter:saturate(1.05) contrast(1.02) brightness(1) !important;
+}
+#sm-library-scope .sm-pro-packs-screen .sm-pro-pack-row__media::after,
+#sm-library-scope .sm-pro-saved-pack-list .sm-pro-pack-row__media::after{
+  background:none !important;
+}

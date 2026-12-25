@@ -3666,8 +3666,7 @@
     // Mobile home and the Packs tab keep the existing card behavior.
     if (activeProTab === "all" && isProDesktopLayout()) {
       const title = "Real Estate Pack";
-      const badge = "BY AIR4FUTURE";
-      const line = `${packInfo.intent} · ${packInfo.output}`;
+      const line = packInfo.output;
 
       return `
         <article class="sm-pro-pack-card sm-pro-pack-card--home-promo-real-estate ${pack.comingSoon ? "sm-pro-pack-card--coming-soon" : ""}" data-pro-pack="${escapeHtml(pack.id)}">
@@ -3677,7 +3676,6 @@
           ${pack.comingSoon ? `<span class="sm-pro-pack-soonFlag">In development</span>` : ""}
 
           <div class="sm-pro-pack-content">
-            <span class="sm-pro-pack-badge">${escapeHtml(badge)}</span>
             <h3>${escapeHtml(title)}</h3>
             <div class="sm-pro-pack-meta">
               ${renderPackStatsChips(Object.assign({}, pack, { movesCount, plansCount }), [], [])}
@@ -3700,13 +3698,12 @@
         ${pack.comingSoon ? `<span class="sm-pro-pack-soonFlag">In development</span>` : ""}
 
         <div class="sm-pro-pack-content">
-          <span class="sm-pro-pack-badge">POWERED BY ${escapeHtml(pack.creator || "SkyMotion")}</span>
           <h3>${escapeHtml(pack.title)}</h3>
           <div class="sm-pro-pack-meta">
             ${renderPackStatsChips(Object.assign({}, pack, { movesCount, plansCount }), [], [])}
           </div>
           <p>${escapeHtml(packHasRealContent
-            ? `${packInfo.intent} · ${packInfo.output}`
+            ? packInfo.output
             : ((pack.bestFor || []).length ? `Best for: ${pack.bestFor.join(", ")}` : pack.description))}</p>
         </div>
 
