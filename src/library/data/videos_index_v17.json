@@ -1210,8 +1210,8 @@
         },
         {
           "n": 4,
-          "type": "b0a8a766-4b67-46c5-b1ce-3ec7d61ed651",
-          "tip": "Retreat and climb together for the classic dronie pull.",
+          "type": "b0ecde71-ee9e-4d42-8da1-1f4f99185800",
+          "tip": "Pull away from the island and pan the camera as you retreat.",
           "transition": "Hard cut",
           "dur_s": 2.0
         },
@@ -1249,9 +1249,9 @@
       },
       {
         "id": "plan-04-ocean-island_s4",
-        "title": "Dronie",
+        "title": "Backward Interception",
         "shot_ref": 4,
-        "move_ref": "b0a8a766-4b67-46c5-b1ce-3ec7d61ed651",
+        "move_ref": "b0ecde71-ee9e-4d42-8da1-1f4f99185800",
         "transition": "Hard cut"
       },
       {
