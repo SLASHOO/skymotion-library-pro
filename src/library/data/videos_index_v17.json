@@ -1667,7 +1667,7 @@
     "kind": "plan",
     "id": "plan-08-waterfront-city",
     "title": "Waterfront City",
-    "description": "6 shots. A city-meets-water sequence — a descending orbit, a harbor reveal, and a rocket-rise finale.",
+    "description": "6 shots. A city-meets-water sequence — an orbit, a descending reveal, a waterfront reveal, and a sideways finale at sunset.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "8f5844ce-6bb6-4ddb-882e-941fa2239e4d",
@@ -1676,7 +1676,7 @@
     "final_clip_duration_s": 10,
     "meta": {
       "shoot_time_min": 17,
-      "difficulty": "Advanced",
+      "difficulty": "Intermediate",
       "shots_count": 6
     },
     "env": [
@@ -1689,11 +1689,11 @@
       "car_bike"
     ],
     "risk": [
+      "calm",
       "some_risks"
     ],
     "pilot": [
-      "normal",
-      "experiment"
+      "normal"
     ],
     "mood": [
       "dynamic",
@@ -1707,40 +1707,50 @@
           "type": "9422f296-8423-4174-91da-7517264c0bf9",
           "tip": "Start at the waterline, then tilt up to the skyline.",
           "transition": "Hard cut",
-          "dur_s": 2.09
+          "dur_s": 2.09,
+          "fx": [
+            "Ends at the same speed as shot 2: the cut rides on matched speed"
+          ]
         },
         {
           "n": 2,
-          "type": "c04a5925-cc6f-4a79-94c3-73608f8866c5",
-          "tip": "Orbit down toward the waterfront buildings.",
+          "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+          "tip": "Keep a steady orbit around the harbor, then ease off at the end.",
           "transition": "Hard cut",
-          "dur_s": 1.6
+          "dur_s": 1.6,
+          "fx": [
+            "Speed matched to the end of shot 1",
+            "Slows down at the end"
+          ]
         },
         {
           "n": 3,
-          "type": "dd397232-53ef-4b00-ad5a-effc5573579d",
-          "tip": "Descend to bring the docks and marina into frame.",
+          "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
+          "tip": "Circle the castle, then tilt the camera up to open the view.",
           "transition": "Hard cut",
-          "dur_s": 1.63
+          "dur_s": 1.63,
+          "fx": [
+            "In the clip the orbit also gains height"
+          ]
         },
         {
           "n": 4,
-          "type": "af55dc68-fa4c-435e-a720-15264468dccf",
-          "tip": "Pull back and tilt the camera up to reveal the harbor.",
+          "type": "dd397232-53ef-4b00-ad5a-effc5573579d",
+          "tip": "Descend while tilting the camera up to reveal the town.",
           "transition": "Hard cut",
           "dur_s": 1.63
         },
         {
           "n": 5,
-          "type": "8373f196-c133-4fe1-bf06-f6623c85d89a",
-          "tip": "Pan along the waterfront at a steady pace.",
+          "type": "af55dc68-fa4c-435e-a720-15264468dccf",
+          "tip": "Pull back and tilt the camera up along the waterfront.",
           "transition": "Hard cut",
           "dur_s": 1.64
         },
         {
           "n": 6,
-          "type": "a3c2c7dc-943f-467a-a161-7312e8cda3e6",
-          "tip": "Finish with a fast vertical climb over the water and skyline.",
+          "type": "8373f196-c133-4fe1-bf06-f6623c85d89a",
+          "tip": "Slide sideways along the town as the light fades.",
           "transition": "Hard cut",
           "dur_s": 1.58
         }
@@ -1757,37 +1767,37 @@
       },
       {
         "id": "plan-08-waterfront-city_s2",
-        "title": "Descending Orbit",
+        "title": "Basic Orbit",
         "shot_ref": 2,
-        "move_ref": "c04a5925-cc6f-4a79-94c3-73608f8866c5",
+        "move_ref": "3ef4c328-4d86-4c46-90df-761287edd7cc",
         "transition": "Hard cut"
       },
       {
         "id": "plan-08-waterfront-city_s3",
-        "title": "Descending Reveal",
+        "title": "Orbit Reveal",
         "shot_ref": 3,
-        "move_ref": "dd397232-53ef-4b00-ad5a-effc5573579d",
+        "move_ref": "1a70b0ed-562b-411d-95de-a1bc6f931124",
         "transition": "Hard cut"
       },
       {
         "id": "plan-08-waterfront-city_s4",
-        "title": "Scene Reveal",
+        "title": "Descending Reveal",
         "shot_ref": 4,
-        "move_ref": "af55dc68-fa4c-435e-a720-15264468dccf",
+        "move_ref": "dd397232-53ef-4b00-ad5a-effc5573579d",
         "transition": "Hard cut"
       },
       {
         "id": "plan-08-waterfront-city_s5",
-        "title": "Side Pan",
+        "title": "Scene Reveal",
         "shot_ref": 5,
-        "move_ref": "8373f196-c133-4fe1-bf06-f6623c85d89a",
+        "move_ref": "af55dc68-fa4c-435e-a720-15264468dccf",
         "transition": "Hard cut"
       },
       {
         "id": "plan-08-waterfront-city_s6",
-        "title": "Rocket Rise",
+        "title": "Side Pan",
         "shot_ref": 6,
-        "move_ref": "a3c2c7dc-943f-467a-a161-7312e8cda3e6",
+        "move_ref": "8373f196-c133-4fe1-bf06-f6623c85d89a",
         "transition": "Hard cut"
       }
     ],
