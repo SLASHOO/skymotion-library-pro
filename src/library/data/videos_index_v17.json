@@ -1413,7 +1413,7 @@
     "kind": "plan",
     "id": "plan-06-mountains",
     "title": "Mountains",
-    "description": "5 shots. A mountain sequence built around a tilt reveal, a fly-over, and a wide orbit around the peak.",
+    "description": "5 shots. A mountain sequence built around a tilt reveal that dives into the view, a push in, and a wide orbit around the peak.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "e7547973-25fb-41e3-9ad6-3eb3a67968f3",
@@ -1454,14 +1454,15 @@
           "transition": "Hard cut",
           "dur_s": 1.63,
           "fx": [
-            "Slight slow-mo at the start, then normal speed",
+            "Slow tilt up at first, then the edit speeds the tilt up",
+            "As the camera levels, the drone rushes forward: a dive into the view",
             "Speed-matched into shot 2"
           ]
         },
         {
           "n": 2,
-          "type": "a79fa1e8-da2a-4ca3-b7f2-5d6f83aa6443",
-          "tip": "Hold a steady altitude flying straight over the ridge.",
+          "type": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
+          "tip": "Fly straight forward toward the ridge at a steady speed.",
           "transition": "Hard cut",
           "dur_s": 1.53,
           "fx": [
@@ -1506,9 +1507,9 @@
       },
       {
         "id": "plan-06-mountains_s2",
-        "title": "Fly Over",
+        "title": "Push In",
         "shot_ref": 2,
-        "move_ref": "a79fa1e8-da2a-4ca3-b7f2-5d6f83aa6443",
+        "move_ref": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
         "transition": "Hard cut"
       },
       {
