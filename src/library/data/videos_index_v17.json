@@ -1025,7 +1025,7 @@
     "kind": "plan",
     "id": "plan-03-coastline",
     "title": "Coastline",
-    "description": "5 shots. A coastal sequence combining a diving reveal, an orbiting climb, and a wide finishing pull-back.",
+    "description": "6 shots. A coastal sequence combining a diving reveal, an orbiting climb, a straight rise, and a wide finishing pull-back.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "28faf2a5-ec10-4676-a717-0957b3a985a5",
@@ -1035,7 +1035,7 @@
     "meta": {
       "shoot_time_min": 15,
       "difficulty": "Intermediate",
-      "shots_count": 5
+      "shots_count": 6
     },
     "env": [
       "open"
@@ -1063,31 +1063,43 @@
           "n": 1,
           "type": "455b3e34-50d2-456f-b003-9f5261070fe6",
           "tip": "Approach low and fast, then tilt down into the dive.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 2.49
         },
         {
           "n": 2,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
           "tip": "Circle while climbing to open up the cove.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 2.5
         },
         {
           "n": 3,
-          "type": "8373f196-c133-4fe1-bf06-f6623c85d89a",
-          "tip": "Pan smoothly while sliding along the coastline.",
-          "transition": "Hard cut"
+          "type": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
+          "tip": "Climb straight up, camera level, to reveal the coastline.",
+          "transition": "Hard cut",
+          "dur_s": 2.23
         },
         {
           "n": 4,
-          "type": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
-          "tip": "Retreat steadily to show the coast at scale.",
-          "transition": "Hard cut"
+          "type": "8373f196-c133-4fe1-bf06-f6623c85d89a",
+          "tip": "Pan smoothly while sliding along the coastline.",
+          "transition": "Hard cut",
+          "dur_s": 1.6
         },
         {
           "n": 5,
+          "type": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
+          "tip": "Retreat steadily to show the coast at scale.",
+          "transition": "Hard cut",
+          "dur_s": 2.57
+        },
+        {
+          "n": 6,
           "type": "b829b977-0aaf-487c-b0bd-c8da93e34ac0",
           "tip": "Combine a pull-back and rise for the biggest reveal last.",
-          "transition": "Hard cut"
+          "transition": "Hard cut",
+          "dur_s": 1.48
         }
       ]
     },
@@ -1108,22 +1120,29 @@
       },
       {
         "id": "plan-03-coastline_s3",
-        "title": "Side Pan",
+        "title": "Rise Reveal",
         "shot_ref": 3,
-        "move_ref": "8373f196-c133-4fe1-bf06-f6623c85d89a",
+        "move_ref": "6b296468-bb03-4b4c-99d5-ca3c62bde2e6",
         "transition": "Hard cut"
       },
       {
         "id": "plan-03-coastline_s4",
-        "title": "Pull Away Reveal",
+        "title": "Side Pan",
         "shot_ref": 4,
-        "move_ref": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
+        "move_ref": "8373f196-c133-4fe1-bf06-f6623c85d89a",
         "transition": "Hard cut"
       },
       {
         "id": "plan-03-coastline_s5",
-        "title": "Grand Reveal",
+        "title": "Pull Away Reveal",
         "shot_ref": 5,
+        "move_ref": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
+        "transition": "Hard cut"
+      },
+      {
+        "id": "plan-03-coastline_s6",
+        "title": "Grand Reveal",
+        "shot_ref": 6,
         "move_ref": "b829b977-0aaf-487c-b0bd-c8da93e34ac0",
         "transition": "Hard cut"
       }
