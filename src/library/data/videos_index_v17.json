@@ -23,7 +23,8 @@
     "mood": [
       "smooth",
       "epic"
-    ]
+    ],
+    "description": "Fly back and pan to keep an oncoming subject in frame."
   },
   {
     "kind": "move",
@@ -51,7 +52,8 @@
       "smooth",
       "epic"
     ],
-    "free": true
+    "free": true,
+    "description": "Circle the subject at a steady radius and speed."
   },
   {
     "kind": "move",
@@ -78,7 +80,8 @@
       "dynamic",
       "wow"
     ],
-    "free": true
+    "free": true,
+    "description": "Bank through a wide arc past the subject. Fast and epic."
   },
   {
     "kind": "move",
@@ -102,7 +105,8 @@
     "mood": [
       "epic",
       "dynamic"
-    ]
+    ],
+    "description": "Sweep a wide arc while losing height toward the subject."
   },
   {
     "kind": "move",
@@ -129,7 +133,8 @@
     "mood": [
       "dynamic",
       "epic"
-    ]
+    ],
+    "description": "Circle the subject while slowly losing height."
   },
   {
     "kind": "move",
@@ -156,7 +161,8 @@
       "smooth",
       "epic"
     ],
-    "free": true
+    "free": true,
+    "description": "Come down smoothly to bring the foreground into frame."
   },
   {
     "kind": "move",
@@ -182,7 +188,8 @@
       "smooth",
       "dynamic"
     ],
-    "free": true
+    "free": true,
+    "description": "Fly forward on a 45° line for more depth than straight on."
   },
   {
     "kind": "move",
@@ -206,7 +213,8 @@
     "mood": [
       "smooth",
       "epic"
-    ]
+    ],
+    "description": "Climb on a diagonal line to open up the scene."
   },
   {
     "kind": "move",
@@ -233,7 +241,8 @@
       "epic",
       "dynamic",
       "wow"
-    ]
+    ],
+    "description": "Come in low and fast, then tilt down to reveal what's below."
   },
   {
     "kind": "move",
@@ -259,7 +268,8 @@
       "tense",
       "dynamic",
       "wow"
-    ]
+    ],
+    "description": "Fly back while zooming in: the background warps. Tense."
   },
   {
     "kind": "move",
@@ -287,7 +297,8 @@
       "smooth",
       "epic",
       "wow"
-    ]
+    ],
+    "description": "Fly back and up from a person: the classic selfie pull-away."
   },
   {
     "kind": "move",
@@ -314,7 +325,8 @@
       "dynamic",
       "wow"
     ],
-    "teaser": true
+    "teaser": true,
+    "description": "Pull back fast from the subject to reveal the wider scene."
   },
   {
     "kind": "move",
@@ -339,7 +351,8 @@
     "mood": [
       "smooth",
       "epic"
-    ]
+    ],
+    "description": "Pull back and climb slowly to show the space around it."
   },
   {
     "kind": "move",
@@ -365,7 +378,8 @@
       "smooth",
       "epic"
     ],
-    "free": true
+    "free": true,
+    "description": "Fly straight over the subject at a steady height."
   },
   {
     "kind": "move",
@@ -391,7 +405,8 @@
       "epic",
       "wow"
     ],
-    "free": true
+    "free": true,
+    "description": "A big pull-back and rise together. Best as the last shot."
   },
   {
     "kind": "move",
@@ -417,7 +432,8 @@
       "dynamic",
       "tense",
       "wow"
-    ]
+    ],
+    "description": "Fly fast and low over water or ground. High energy."
   },
   {
     "kind": "move",
@@ -441,7 +457,8 @@
     "mood": [
       "dynamic",
       "smooth"
-    ]
+    ],
+    "description": "Fly low and level over ground or water for a sense of speed."
   },
   {
     "kind": "move",
@@ -470,7 +487,8 @@
       "dynamic",
       "epic",
       "tense"
-    ]
+    ],
+    "description": "Circle in toward the subject and close the distance."
   },
   {
     "kind": "move",
@@ -499,7 +517,8 @@
       "epic",
       "wow"
     ],
-    "free": true
+    "free": true,
+    "description": "Circle while climbing gently to open up the view."
   },
   {
     "kind": "move",
@@ -525,7 +544,8 @@
     "mood": [
       "smooth",
       "epic"
-    ]
+    ],
+    "description": "Fly straight back, slow and steady, to show the scale."
   },
   {
     "kind": "move",
@@ -553,7 +573,8 @@
       "smooth",
       "dynamic"
     ],
-    "free": true
+    "free": true,
+    "description": "Fly slowly toward the subject to draw attention to it."
   },
   {
     "kind": "move",
@@ -579,7 +600,8 @@
       "smooth",
       "epic",
       "wow"
-    ]
+    ],
+    "description": "Climb straight up to reveal what's behind the foreground."
   },
   {
     "kind": "move",
@@ -605,7 +627,8 @@
       "dynamic",
       "epic",
       "wow"
-    ]
+    ],
+    "description": "A fast vertical climb, camera often down. A punchy finish."
   },
   {
     "kind": "move",
@@ -632,7 +655,8 @@
     "mood": [
       "smooth",
       "epic"
-    ]
+    ],
+    "description": "Pull back and rise together to reveal the wider scene."
   },
   {
     "kind": "move",
@@ -658,7 +682,8 @@
     ],
     "mood": [
       "smooth"
-    ]
+    ],
+    "description": "Slide sideways and pan along a coast, street or waterfront."
   },
   {
     "kind": "move",
@@ -684,7 +709,8 @@
     "mood": [
       "smooth"
     ],
-    "free": true
+    "free": true,
+    "description": "Glide sideways past a close object to add depth."
   },
   {
     "kind": "move",
@@ -711,13 +737,14 @@
       "smooth",
       "epic"
     ],
-    "free": true
+    "free": true,
+    "description": "Start with the camera down, then tilt up to reveal the view."
   },
   {
     "kind": "move",
     "id": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
     "guid": "96a82e40-34f2-4969-a9fa-082a9ee6ecb0",
-    "title": "Top-Down spin",
+    "title": "Top-Down Spin",
     "duration_s": 25,
     "env": [
       "urban",
@@ -739,7 +766,8 @@
     "mood": [
       "dynamic",
       "wow"
-    ]
+    ],
+    "description": "Look straight down and turn slowly to show patterns."
   },
   {
     "kind": "plan",
@@ -2171,7 +2199,8 @@
       "epic"
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/move-arc-push.jpg",
-    "pack": "real_estate_creator_pack"
+    "pack": "real_estate_creator_pack",
+    "description": "Fly over the subject in a wide arc, camera tilted down."
   },
   {
     "kind": "pack",

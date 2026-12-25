@@ -228,11 +228,9 @@
 
     const map = {
       env: {
-        "Mountains": "open",
         "City / Urban": "urban",
         "Forest": "forest",
         "Open landscape": "open",
-        "Beach / Coast": "open",
         "Near objects": "near_objects",
         "Open area": "open",
         "Tight space": "tight_space"
@@ -251,27 +249,25 @@
         "Car / Bike": "car_bike",
         "Building": "building",
         "Landscape": "landscape",
-        "Atmosphere": "atmosphere",
-        "Water / Coast": "landscape"
+        "Atmosphere": "atmosphere"
       },
-      space: {
-        "Wide open": "open",
-        "Medium space": "normal",
-        "Tight space": "tight_space",
-        "Near obstacles": "near_objects"
+      // Experience → the catalog "pilot" tag a move/plan must carry (see passesPlanningFilters).
+      pilot: {
+        "Beginner": "safe",
+        "Confident": "normal",
+        "Pro": "experiment"
       },
+      // Time on location → the longest plan (meta.shoot_time_min) that still fits, in minutes.
       time: {
-        "5 min": "short",
-        "10 min": "medium",
-        "20 min": "long",
+        "5–10 min": "10",
+        "About 15 min": "15",
+        "About 20 min": "20",
         "Full shoot": "full"
       },
       resultType: {
-        "Quick cinematic clips": "quick",
-        "Full short sequence": "sequence",
-        "Social media reel": "reel",
-        "Establishing shots": "establishing",
-        "Dynamic action shots": "dynamic"
+        "A few single shots": "moves",
+        "A finished short sequence": "plans",
+        "Not sure yet": "all"
       },
       mood: {
         "Smooth": "smooth",
@@ -927,20 +923,20 @@
     {
       key: "env",
       text: "Where are you flying?",
-      help: "Choose the place that feels closest to your real location.",
-      options: ["Mountains", "City / Urban", "Forest", "Open landscape", "Beach / Coast", "Near objects"]
+      help: "Mountains, coast and fields all count as open landscape.",
+      options: ["Open landscape", "City / Urban", "Forest", "Near objects"]
     },
     {
       key: "subject",
       text: "What are you filming?",
       help: "Pick the main subject you want to make look cinematic.",
-      options: ["Person", "Car / Bike", "Building", "Landscape", "Atmosphere", "Water / Coast"]
+      options: ["Person", "Car / Bike", "Building", "Landscape", "Atmosphere"]
     },
     {
-      key: "space",
-      text: "How much space do you have?",
-      help: "This helps avoid moves that are too risky for your location.",
-      options: ["Wide open", "Medium space", "Tight space", "Near obstacles"]
+      key: "pilot",
+      text: "How experienced are you?",
+      help: "Moves above your level are hidden.",
+      options: ["Beginner", "Confident", "Pro"]
     },
     {
       key: "risk",
@@ -951,14 +947,14 @@
     {
       key: "time",
       text: "How much time do you have on location?",
-      help: "SkyMotion will avoid shoots that are too long for your situation.",
-      options: ["5 min", "10 min", "20 min", "Full shoot"]
+      help: "Plans that take longer than your time are hidden.",
+      options: ["5–10 min", "About 15 min", "About 20 min", "Full shoot"]
     },
     {
       key: "resultType",
-      text: "What result do you want?",
-      help: "Choose what you want to create from this shoot.",
-      options: ["Quick cinematic clips", "Full short sequence", "Social media reel", "Establishing shots", "Dynamic action shots"]
+      text: "What do you want to come back with?",
+      help: "Single shots are moves. A sequence is a shooting plan.",
+      options: ["A few single shots", "A finished short sequence", "Not sure yet"]
     },
     {
       key: "mood",
@@ -1058,18 +1054,35 @@
       risk: normalizeFilterValue("risk", nextState.risk),
       subject: normalizeFilterValue("subject", nextState.subject),
       mood: normalizeFilterValue("mood", nextState.mood),
-      space: normalizeFilterValue("space", nextState.space),
+      pilot: normalizeFilterValue("pilot", nextState.pilot),
       time: normalizeFilterValue("time", nextState.time),
       resultType: normalizeFilterValue("resultType", nextState.resultType),
     };
+  }
+
+  // Answers that are never relaxed: safety, experience, time on location and what the user wants back.
+  function passesPlanningFilters(item, selected) {
+    if (!hasMatch(item.risk, selected.risk)) return false;
+
+    const pilot = Array.isArray(item?.pilot) ? item.pilot.map((t) => String(t).toLowerCase()) : [];
+    if (pilot.length && selected.pilot === "safe" && !pilot.includes("safe")) return false;
+    if (pilot.length && selected.pilot === "normal" && !pilot.includes("safe") && !pilot.includes("normal")) return false;
+
+    const maxMin = Number(selected.time);
+    const shootMin = Number(item?.meta?.shoot_time_min);
+    if (isPlan(item) && Number.isFinite(maxMin) && maxMin > 0 && Number.isFinite(shootMin) && shootMin > maxMin) return false;
+
+    if (selected.resultType === "moves" && isPlan(item)) return false;
+    if (selected.resultType === "plans" && !isPlan(item)) return false;
+    return true;
   }
 
   function getStrictFilteredItems(nextState = state) {
     const selected = getFilterSelected(nextState);
 
     return allItems.filter((item) => (
+      passesPlanningFilters(item, selected) &&
       hasMatch(item.env, selected.env) &&
-      hasMatch(item.risk, selected.risk) &&
       hasMatch(item.subject, selected.subject) &&
       hasMatch(item.mood, selected.mood)
     ));
@@ -1077,13 +1090,11 @@
 
   // Any combination of answers is allowed. When nothing matches every tag, drop
   // the least important tags one at a time (mood, then subject, then place) and
-  // show the closest matches instead of a dead end. Safety is never dropped: a
-  // risky place must not get risky moves as "closest matches".
+  // show the closest matches instead of a dead end. Safety, experience, time and
+  // result are never dropped: a risky place must not get risky moves as "closest matches".
   let filterRelaxed = false;
 
   function getFilteredItems(nextState = state) {
-    // space/time/resultType are collected for the future Pro data model, but do not
-    // filter yet because the current CDN index does not have reliable tags for them.
     const strict = getStrictFilteredItems(nextState);
     filterRelaxed = false;
     if (strict.length || !allItems.length) return strict;
@@ -1092,7 +1103,7 @@
     const dropOrder = ["mood", "subject", "env"];
     for (let drop = 1; drop <= dropOrder.length; drop++) {
       const dropped = dropOrder.slice(0, drop);
-      const relaxed = allItems.filter((item) => hasMatch(item.risk, selected.risk) && dropOrder.every((key) => (
+      const relaxed = allItems.filter((item) => passesPlanningFilters(item, selected) && dropOrder.every((key) => (
         dropped.includes(key) || hasMatch(item[key], selected[key])
       )));
       if (relaxed.length) {
@@ -1128,7 +1139,7 @@
 
     const count = filtered.length;
     const disabled = count <= 0;
-    const label = disabled ? "No results" : `Show ${count} results...`;
+    const label = disabled ? "No results" : `Show ${count} ${count === 1 ? "result" : "results"}...`;
 
     if (showResultsBtn) {
       if (disabled) {
