@@ -2474,3 +2474,18 @@ html body.sm-pack-detail-open{ overflow-x:clip !important; }
   #sm-library-scope .sm-pro-desktop-move-stack .sm-pro-seemore{ width:100% !important; min-height:178px !important; border-radius:20px !important; }
   #sm-library-scope .sm-pro-desktop-plan-grid .sm-pro-seemore{ border-radius:22px !important; }
 }
+
+/* Real Estate pack cover is a night shot and already dark: the card does not dim the photo,
+   only a soft bottom gradient keeps the title readable. */
+#sm-library-scope .sm-pro-pack-card .sm-pro-pack-img{
+  filter:saturate(1.05) contrast(1.02) brightness(1) !important;
+}
+#sm-library-scope .sm-pro-pack-card .sm-pro-pack-shade{
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.10) 40%, rgba(0,0,0,.62) 100%) !important;
+}
+#sm-library-scope .sm-pro-pack-row__media img{
+  filter:saturate(1.05) contrast(1.02) brightness(1) !important;
+}
+#sm-library-scope .sm-pro-pack-row__media::after{
+  background:linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.10) 60%, rgba(0,0,0,0) 100%) !important;
+}

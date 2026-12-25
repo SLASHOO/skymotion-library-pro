@@ -5,7 +5,7 @@
 
 
   const FALLBACK_THUMB = "https://skymotion-cdn.b-cdn.net/thumb.jpg";
-  const REAL_ESTATE_PACK_COVER = window.SM_REAL_ESTATE_PACK_COVER_URL || "https://skymotion-cdn.b-cdn.net/thumb.jpg";
+  const REAL_ESTATE_PACK_COVER = window.SM_REAL_ESTATE_PACK_COVER_URL || "https://skymotion-cdn.b-cdn.net/thumbs/plan-re-lifestyle.jpg";
   const CHECKLIST_PAPER_ASSET_URL = window.SM_CHECKLIST_PAPER_ASSET_URL || "https://skymotion-cdn.b-cdn.net/checklist.png";
   const CDN_INDEX_URL = "https://skymotion-cdn.b-cdn.net/videos_index_v16.json";
   const API_BASE = String(window.SM_API_BASE || "https://skymotion-backend.onrender.com").replace(/\/$/, "");
@@ -1060,6 +1060,21 @@
     };
   }
 
+  // Options shown for a step. With only 5–10 min on location no plan fits (the shortest takes 12 min),
+  // so "A finished short sequence" is not offered then — it would always end in "No results".
+  function getStepOptions(step) {
+    const opts = Array.isArray(step?.options) ? step.options : [];
+    if (step?.key !== "resultType") return opts;
+    const maxMin = Number(normalizeFilterValue("time", state.time));
+    if (!Number.isFinite(maxMin) || maxMin <= 0) return opts;
+    const plans = allItems.filter(isPlan);
+    const anyPlanFits = !plans.length || plans.some((p) => {
+      const m = Number(p?.meta?.shoot_time_min);
+      return !Number.isFinite(m) || m <= maxMin;
+    });
+    return anyPlanFits ? opts : opts.filter((o) => normalizeFilterValue("resultType", o) !== "plans");
+  }
+
   // Answers that are never relaxed: safety, experience, time on location and what the user wants back.
   function passesPlanningFilters(item, selected) {
     if (!hasMatch(item.risk, selected.risk)) return false;
@@ -1379,7 +1394,7 @@
     const wrap = document.createElement("div");
     wrap.className = isVisualEnv ? "options sm-env-visual-grid" : "options sm-pro-pill-grid";
 
-    s.options.forEach((label) => {
+    getStepOptions(s).forEach((label) => {
       const btn = document.createElement("button");
       btn.type = "button";
 
@@ -1436,7 +1451,7 @@
     const wrap = document.createElement("div");
     wrap.className = isVisualEnv ? "options sm-env-visual-grid sm-env-visual-grid--desktop" : "options sm-pro-pill-grid sm-pro-pill-grid--desktop";
 
-    s.options.forEach((label) => {
+    getStepOptions(s).forEach((label) => {
       const btn = document.createElement("button");
       btn.type = "button";
 
@@ -1487,7 +1502,7 @@
       currentBotBubble.setAttribute("data-help", s.help || "");
     }
 
-    s.options.forEach((label) => {
+    getStepOptions(s).forEach((label) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "opt";
