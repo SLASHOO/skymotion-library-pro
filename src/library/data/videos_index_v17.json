@@ -1310,17 +1310,18 @@
           "transition": "Hard cut",
           "dur_s": 2.13,
           "fx": [
-            "Slow-mo at the start, then normal speed",
-            "Speed-matched into shot 2"
+            "Slow tilt up at first, then the edit speeds the tilt up",
+            "As the camera levels, the drone rushes forward into shot 2"
           ]
         },
         {
           "n": 2,
           "type": "81e56201-0a5b-496d-ba6f-fb0ee80c12ba",
-          "tip": "Push steadily toward the focal point in the distance.",
+          "tip": "Push forward fast, dropping in a gentle arc from the right, camera level.",
           "transition": "Hard cut",
           "dur_s": 2.07,
           "fx": [
+            "A fast forward push that drops in a slight arc from the right",
             "Slows down at the end"
           ]
         },
