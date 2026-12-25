@@ -1147,7 +1147,7 @@
     "kind": "plan",
     "id": "plan-04-ocean-island",
     "title": "Ocean Island",
-    "description": "5 shots. A wide arc, a tight orbit, and a classic pull-back reveal an island surrounded by open water.",
+    "description": "5 shots. One orbit around the island, split by a speed ramp, then a diagonal approach, a pull-back and a final orbit with the camera panning.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "fb07c7d3-8e57-480d-a8a2-c3daa170a226",
@@ -1183,17 +1183,23 @@
       "shots": [
         {
           "n": 1,
-          "type": "42965478-7572-4e4b-a804-47abbe3ec2ac",
-          "tip": "Bank into a wide arc circling the island.",
+          "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
+          "tip": "Orbit the island, camera tilted about 30–45° down, island in the centre.",
           "transition": "Hard cut",
-          "dur_s": 1.75
+          "dur_s": 1.75,
+          "fx": [
+            "Speeds up into shot 2"
+          ]
         },
         {
           "n": 2,
           "type": "3ef4c328-4d86-4c46-90df-761287edd7cc",
-          "tip": "Hold a tight, steady orbit around the island's peak.",
-          "transition": "Hard cut",
-          "dur_s": 2.0
+          "tip": "The same orbit continues after the speed ramp, wider and higher; hold a steady radius.",
+          "transition": "Speed ramp",
+          "dur_s": 2.0,
+          "fx": [
+            "Same orbit as shot 1, after the speed ramp"
+          ]
         },
         {
           "n": 3,
@@ -1211,8 +1217,8 @@
         },
         {
           "n": 5,
-          "type": "3717c15d-1a24-4682-b07f-c48df9b60c8c",
-          "tip": "Widen out gradually to show the open water around the island.",
+          "type": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
+          "tip": "Circle the island and pan the camera smoothly with the right wheel while you orbit.",
           "transition": "Hard cut",
           "dur_s": 3.68
         }
@@ -1222,9 +1228,9 @@
     "steps": [
       {
         "id": "plan-04-ocean-island_s1",
-        "title": "C-17 Arc Flyby",
+        "title": "Basic Orbit",
         "shot_ref": 1,
-        "move_ref": "42965478-7572-4e4b-a804-47abbe3ec2ac",
+        "move_ref": "3ef4c328-4d86-4c46-90df-761287edd7cc",
         "transition": "Hard cut"
       },
       {
@@ -1232,7 +1238,7 @@
         "title": "Basic Orbit",
         "shot_ref": 2,
         "move_ref": "3ef4c328-4d86-4c46-90df-761287edd7cc",
-        "transition": "Hard cut"
+        "transition": "Speed ramp"
       },
       {
         "id": "plan-04-ocean-island_s3",
@@ -1250,9 +1256,9 @@
       },
       {
         "id": "plan-04-ocean-island_s5",
-        "title": "Expanding Reveal",
+        "title": "Orbit Interception",
         "shot_ref": 5,
-        "move_ref": "3717c15d-1a24-4682-b07f-c48df9b60c8c",
+        "move_ref": "89b83b8b-1b68-4ace-8783-01d0075e53a1",
         "transition": "Hard cut"
       }
     ],
