@@ -2765,14 +2765,13 @@
     card.innerHTML = `
       <div class="sm-pro-pack-row__media">
         <img src="${escapeHtml(pack.thumb || FALLBACK_THUMB)}" alt="${escapeHtml(pack.title)}" loading="lazy">
-        <span>${escapeHtml(info.badge)}</span>
         ${pack.comingSoon ? `<i class="sm-pro-pack-glass"></i>` : ""}
         ${pack.comingSoon ? `<b class="sm-pro-pack-soonFlag">In development</b>` : ""}
       </div>
       <div class="sm-pro-pack-row__body">
         <h3>${escapeHtml(info.cardTitle || pack.title)}</h3>
         <div class="sm-pro-pack-row__meta">${escapeHtml(info.inside)}</div>
-        <p><strong>${escapeHtml(info.intent || "For paid shoots")}</strong> · ${escapeHtml(info.output || info.bestFor || "Client-ready sequence")}</p>
+        <p>${escapeHtml(info.output || info.bestFor || "Client-ready sequence")}</p>
       </div>
       <button class="sm-pro-pack-save ${saved ? "isSaved" : ""}" type="button" aria-label="${saved ? "Unsave pack" : "Save pack"}" data-pro-pack-save="${escapeHtml(pack.id)}">
         ${bookmarkSvg()}

@@ -2489,3 +2489,7 @@ html body.sm-pack-detail-open{ overflow-x:clip !important; }
 #sm-library-scope .sm-pro-pack-row__media::after{
   background:none !important;
 }
+#sm-library-scope .sm-pro-pack-row__body p,
+#sm-library-scope .sm-pro-pack-row__body p strong{
+  color:rgba(255,255,255,.72) !important;
+}
