@@ -1025,7 +1025,7 @@
     "kind": "plan",
     "id": "plan-03-coastline",
     "title": "Coastline",
-    "description": "6 shots. A coastal sequence combining a diving reveal, an orbiting climb, a straight rise, and a wide finishing pull-back.",
+    "description": "5 shots. A coastal sequence combining a diving reveal, an orbiting climb, a straight rise, and a wide finishing pull-back.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "28faf2a5-ec10-4676-a717-0957b3a985a5",
@@ -1035,7 +1035,7 @@
     "meta": {
       "shoot_time_min": 15,
       "difficulty": "Intermediate",
-      "shots_count": 6
+      "shots_count": 5
     },
     "env": [
       "open"
@@ -1092,14 +1092,7 @@
           "type": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
           "tip": "Retreat steadily to show the coast at scale.",
           "transition": "Hard cut",
-          "dur_s": 2.57
-        },
-        {
-          "n": 6,
-          "type": "b829b977-0aaf-487c-b0bd-c8da93e34ac0",
-          "tip": "Combine a pull-back and rise for the biggest reveal last.",
-          "transition": "Hard cut",
-          "dur_s": 1.48
+          "dur_s": 4.05
         }
       ]
     },
@@ -1137,13 +1130,6 @@
         "title": "Pull Away Reveal",
         "shot_ref": 5,
         "move_ref": "e8beb703-e662-4f93-a30e-dd6c88f92d8e",
-        "transition": "Hard cut"
-      },
-      {
-        "id": "plan-03-coastline_s6",
-        "title": "Grand Reveal",
-        "shot_ref": 6,
-        "move_ref": "b829b977-0aaf-487c-b0bd-c8da93e34ac0",
         "transition": "Hard cut"
       }
     ],
