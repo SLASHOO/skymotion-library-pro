@@ -811,7 +811,7 @@
         {
           "n": 1,
           "type": "af55dc68-fa4c-435e-a720-15264468dccf",
-          "tip": "Rise slowly as you pull back to reveal the shoreline.",
+          "tip": "Pull back slowly and tilt the camera up to reveal the shoreline.",
           "transition": "Hard cut",
           "dur_s": 1.92
         },
@@ -825,7 +825,7 @@
         {
           "n": 3,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
-          "tip": "Climb gently while circling to open up the view.",
+          "tip": "Circle the subject, then tilt the camera up to open the view.",
           "transition": "Hard cut",
           "dur_s": 1.94
         },
@@ -1033,7 +1033,7 @@
     "kind": "plan",
     "id": "plan-03-coastline",
     "title": "Coastline",
-    "description": "5 shots. A coastal sequence combining a diving reveal, an orbiting climb, a straight rise, and a wide finishing pull-back.",
+    "description": "5 shots. A coastal sequence combining a diving reveal, an orbit that opens the view, a straight rise, and a wide finishing pull-back.",
     "result_video": null,
     "intro_video": {
       "desktop_id": "28faf2a5-ec10-4676-a717-0957b3a985a5",
@@ -1077,7 +1077,7 @@
         {
           "n": 2,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
-          "tip": "Circle while climbing to open up the cove.",
+          "tip": "Circle the cove, then tilt the camera up to open it up.",
           "transition": "Hard cut",
           "dur_s": 2.5
         },
@@ -1342,7 +1342,7 @@
         {
           "n": 5,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
-          "tip": "Circle while climbing for a wide, open feel.",
+          "tip": "Circle, then tilt the camera up for a wide, open feel.",
           "transition": "Hard cut",
           "dur_s": 3.8,
           "fx": [
@@ -1472,7 +1472,7 @@
         {
           "n": 3,
           "type": "1a70b0ed-562b-411d-95de-a1bc6f931124",
-          "tip": "Circle the peak while gently climbing.",
+          "tip": "Circle the peak, then tilt the camera up to open the view.",
           "transition": "Hard cut",
           "dur_s": 1.6
         },
@@ -1590,7 +1590,7 @@
         {
           "n": 3,
           "type": "af55dc68-fa4c-435e-a720-15264468dccf",
-          "tip": "Pull back and rise to reveal the wider scene.",
+          "tip": "Pull back and tilt the camera up to reveal the wider scene.",
           "transition": "Hard cut",
           "dur_s": 1.76
         },
@@ -1713,7 +1713,7 @@
         {
           "n": 4,
           "type": "af55dc68-fa4c-435e-a720-15264468dccf",
-          "tip": "Pull back and rise to reveal the harbor.",
+          "tip": "Pull back and tilt the camera up to reveal the harbor.",
           "transition": "Hard cut",
           "dur_s": 1.63
         },
