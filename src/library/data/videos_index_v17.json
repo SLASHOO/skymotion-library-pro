@@ -24,7 +24,7 @@
       "smooth",
       "epic"
     ],
-    "description": "Fly back and pan to keep an oncoming subject in frame."
+    "description": "To end a shot: leave the subject, pan to the next view."
   },
   {
     "kind": "move",
@@ -53,7 +53,7 @@
       "epic"
     ],
     "free": true,
-    "description": "Circle the subject at a steady radius and speed."
+    "description": "For one hero subject: a house, a person, a monument."
   },
   {
     "kind": "move",
@@ -81,7 +81,7 @@
       "wow"
     ],
     "free": true,
-    "description": "Bank through a wide arc past the subject. Fast and epic."
+    "description": "Pass a skyline or coast with a wide, epic sweep."
   },
   {
     "kind": "move",
@@ -106,7 +106,7 @@
       "epic",
       "dynamic"
     ],
-    "description": "Sweep a wide arc while losing height toward the subject."
+    "description": "To arrive at a place: a wide arc that sweeps down to it."
   },
   {
     "kind": "move",
@@ -134,7 +134,7 @@
       "dynamic",
       "epic"
     ],
-    "description": "Circle the subject while slowly losing height."
+    "description": "End on a subject: circle down to get closer to it."
   },
   {
     "kind": "move",
@@ -162,7 +162,7 @@
       "epic"
     ],
     "free": true,
-    "description": "Come down smoothly to bring the foreground into frame."
+    "description": "Open with a drop: come down from the sky into the scene."
   },
   {
     "kind": "move",
@@ -189,7 +189,7 @@
       "dynamic"
     ],
     "free": true,
-    "description": "Fly forward on a 45° line for more depth than straight on."
+    "description": "Travel through a place with more depth than straight on."
   },
   {
     "kind": "move",
@@ -214,7 +214,7 @@
       "smooth",
       "epic"
     ],
-    "description": "Climb on a diagonal line to open up the scene."
+    "description": "Rise diagonally over a treeline to open up the view."
   },
   {
     "kind": "move",
@@ -242,7 +242,7 @@
       "dynamic",
       "wow"
     ],
-    "description": "Come in low and fast, then tilt down to reveal what's below."
+    "description": "Dive toward something below: a cliff, a pool, a road."
   },
   {
     "kind": "move",
@@ -269,7 +269,7 @@
       "dynamic",
       "wow"
     ],
-    "description": "Fly back while zooming in: the background warps. Tense."
+    "description": "A tense, dizzy moment: a person at a cliff or roof edge."
   },
   {
     "kind": "move",
@@ -298,7 +298,7 @@
       "epic",
       "wow"
     ],
-    "description": "Fly back and up from a person: the classic selfie pull-away."
+    "description": "Selfie intro or outro: start on you, reveal where you are."
   },
   {
     "kind": "move",
@@ -326,7 +326,7 @@
       "wow"
     ],
     "teaser": true,
-    "description": "Pull back fast from the subject to reveal the wider scene."
+    "description": "Moving subject: pull back ahead of it to show the place."
   },
   {
     "kind": "move",
@@ -352,7 +352,7 @@
       "smooth",
       "epic"
     ],
-    "description": "Pull back and climb slowly to show the space around it."
+    "description": "From a detail to the big picture, with a slow turn."
   },
   {
     "kind": "move",
@@ -379,7 +379,7 @@
       "epic"
     ],
     "free": true,
-    "description": "Fly straight over the subject at a steady height."
+    "description": "Opening or transition: glide over a field, ridge or town."
   },
   {
     "kind": "move",
@@ -406,7 +406,7 @@
       "wow"
     ],
     "free": true,
-    "description": "A big pull-back and rise together. Best as the last shot."
+    "description": "Last shot of the video: show the whole location."
   },
   {
     "kind": "move",
@@ -433,7 +433,7 @@
       "tense",
       "wow"
     ],
-    "description": "Fly fast and low over water or ground. High energy."
+    "description": "Energy shot: fast and low over water or open fields."
   },
   {
     "kind": "move",
@@ -458,7 +458,7 @@
       "dynamic",
       "smooth"
     ],
-    "description": "Fly low and level over ground or water for a sense of speed."
+    "description": "Follow a path or shore low, then rise over what's ahead."
   },
   {
     "kind": "move",
@@ -488,7 +488,7 @@
       "epic",
       "tense"
     ],
-    "description": "Circle in toward the subject and close the distance."
+    "description": "Dramatic hero shot: circle a tower or lighthouse."
   },
   {
     "kind": "move",
@@ -518,7 +518,7 @@
       "wow"
     ],
     "free": true,
-    "description": "Circle while climbing gently to open up the view."
+    "description": "Circle a subject, then tilt up to reveal the view behind."
   },
   {
     "kind": "move",
@@ -545,7 +545,7 @@
       "smooth",
       "epic"
     ],
-    "description": "Fly straight back, slow and steady, to show the scale."
+    "description": "To show scale: leave a house or person slowly and straight."
   },
   {
     "kind": "move",
@@ -574,7 +574,7 @@
       "dynamic"
     ],
     "free": true,
-    "description": "Fly slowly toward the subject to draw attention to it."
+    "description": "Point the viewer to one thing: a house, a door, a person."
   },
   {
     "kind": "move",
@@ -601,7 +601,7 @@
       "epic",
       "wow"
     ],
-    "description": "Climb straight up to reveal what's behind the foreground."
+    "description": "Rise from behind trees or a wall to reveal the view."
   },
   {
     "kind": "move",
@@ -628,7 +628,7 @@
       "epic",
       "wow"
     ],
-    "description": "A fast vertical climb, camera often down. A punchy finish."
+    "description": "Punchy ending: shoot straight up over a roof or pool."
   },
   {
     "kind": "move",
@@ -656,7 +656,7 @@
       "smooth",
       "epic"
     ],
-    "description": "Pull back and rise together to reveal the wider scene."
+    "description": "Opening shot: start on the ground, tilt up to the view."
   },
   {
     "kind": "move",
@@ -683,7 +683,7 @@
     "mood": [
       "smooth"
     ],
-    "description": "Slide sideways and pan along a coast, street or waterfront."
+    "description": "Follow a shore, street or facade from the side."
   },
   {
     "kind": "move",
@@ -710,7 +710,7 @@
       "smooth"
     ],
     "free": true,
-    "description": "Glide sideways past a close object to add depth."
+    "description": "Add depth: slide past a tree, pillar or railing up close."
   },
   {
     "kind": "move",
@@ -738,7 +738,7 @@
       "epic"
     ],
     "free": true,
-    "description": "Start with the camera down, then tilt up to reveal the view."
+    "description": "Opening shot: fly past an obstacle and tilt up to the view."
   },
   {
     "kind": "move",
@@ -767,7 +767,7 @@
       "dynamic",
       "wow"
     ],
-    "description": "Look straight down and turn slowly to show patterns."
+    "description": "Patterns from above: roads, pools, roofs, fields."
   },
   {
     "kind": "plan",
@@ -2232,7 +2232,7 @@
     ],
     "thumb": "https://skymotion-cdn.b-cdn.net/thumbs/move-arc-push.jpg",
     "pack": "real_estate_creator_pack",
-    "description": "Fly over the subject in a wide arc, camera tilted down."
+    "description": "Property or building: a smooth arc pass right over it."
   },
   {
     "kind": "pack",
